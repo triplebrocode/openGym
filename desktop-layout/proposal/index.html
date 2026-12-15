@@ -1,0 +1,1431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>openGym on a desktop screen</title>
+<meta name="claude:search" content="A design proposal for an opt-in desktop layout for the openGym app, behind a Beta setting that is off by default. It pairs a screenshot of every menu and screen in the demo with a desktop mockup, sizes each page by Bootstrap breakpoints, and shows the setting in the web, iOS, iPadOS and Android apps, on folding phones and iPads.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--s1:#121214;--s2:#1c1c1e;--s3:#2c2c2e;--ink:#f5f5f7;--ink2:#a1a1a6;--ink3:#6e6e73;--acc:#a3e635;--blue:#0a84ff;--orange:#ff9f0a;--line:#2a2a2d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+html{scroll-padding-top:72px}
+a{color:var(--acc)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header.top{padding:40px 0 18px}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;font-weight:800;letter-spacing:-.02em;margin:0 0 12px}
+.lede{font-size:18px;color:var(--ink2);max-width:62ch;margin:0}
+.lede b{color:var(--ink)}
+h2{font-size:clamp(26px,3.4vw,34px);line-height:1.1;font-weight:800;letter-spacing:-.015em;margin:0 0 10px}
+h3{font-size:19px;margin:26px 0 6px}
+section{padding:46px 0;border-top:1px solid var(--line)}
+section p{max-width:70ch}
+.muted{color:var(--ink2)}
+.small{font-size:14px;color:var(--ink2)}
+nav.toc{position:static;display:flex;gap:6px;overflow-x:auto;padding:10px 0;background:var(--bg)}
+nav.toc a{flex:none;color:var(--ink2);text-decoration:none;font-size:14px;padding:6px 12px;border-radius:99px;background:var(--s1)}
+nav.toc a:hover{color:var(--ink)}
+@media(min-width:900px){nav.toc{position:sticky;top:0;z-index:5}}
+
+/* viewer */
+.viewer{background:var(--s1);border-radius:18px;padding:14px}
+.ctrls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:12px}
+.seg{display:flex;flex-wrap:wrap;gap:4px;background:#0a0a0b;border-radius:12px;padding:4px}
+.seg button{font:inherit;font-size:14px;color:var(--ink2);background:none;border:0;border-radius:9px;padding:8px 12px;min-height:40px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--s3);color:var(--ink);font-weight:600}
+.seg button:focus-visible,.btnx:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.btnx{font:inherit;font-size:14px;color:var(--ink);background:var(--s3);border:0;border-radius:10px;padding:8px 14px;min-height:40px;cursor:pointer}
+.sizeinfo{font-size:14px;color:var(--ink2);margin:10px 2px 0}
+.sizeinfo b{color:var(--ink)}
+.win{border-radius:12px;overflow:hidden;background:#000;border:1px solid #333}
+.chrome{height:26px;background:#1a1a1c;display:flex;align-items:center;gap:6px;padding:0 10px;font-size:12px;color:var(--ink3)}
+.chrome i{width:9px;height:9px;border-radius:50%;background:#3a3a3c;display:block}
+.chrome span{margin-left:8px}
+.stage{position:relative;overflow:hidden;background:#000}
+.stage.full{overflow:auto;max-height:80vh}
+.frame{position:absolute;top:0;left:0;transform-origin:0 0;container:scr/size}
+.stage.full .frame{position:relative}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px 28px;margin-top:16px}
+.notes div{font-size:15px;color:var(--ink2)}
+.notes b{color:var(--ink);display:block;margin-bottom:2px}
+
+/* before */
+.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.gal figure{flex:0 0 min(86%,760px);scroll-snap-align:start;margin:0}
+.gal img{width:100%;height:auto;display:block;border-radius:12px;border:1px solid #333}
+.gal figcaption{font-size:14px;color:var(--ink2);margin-top:8px}
+.galnav{display:flex;gap:8px;margin:12px 0 0}
+.fill{display:grid;gap:10px;margin-top:22px;max-width:820px}
+.fr{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:12px;align-items:center;font-size:14px}
+.bar{height:26px;background:#1c1c1e;border-radius:7px;position:relative;overflow:hidden}
+.bar span{position:absolute;top:0;bottom:0;border-radius:7px;display:flex;align-items:center;padding-left:8px;font-size:12px;font-weight:600;color:#000;white-space:nowrap}
+.bar .a{background:#5a5a5e;color:#fff}.bar .b{background:var(--acc)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--ink2);margin-top:6px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
+
+/* sizes */
+.sizes{display:grid;gap:8px;margin-top:18px}
+.sz{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1.2fr) minmax(0,1.4fr);gap:12px;align-items:center;background:var(--s1);border-radius:12px;padding:12px 14px;font-size:15px}
+.sz b{display:block}
+.sz .tier{color:var(--acc);font-weight:600}
+.sz.h{background:none;color:var(--ink3);font-size:13px;padding:0 14px}
+@media(max-width:640px){.sz{grid-template-columns:1fr 1fr}.sz.h{display:none}}
+
+/* multiples */
+.multi{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:18px}
+.multi figure{margin:0}
+.multi figcaption{font-size:14px;color:var(--ink2);margin-top:6px}
+.multi figcaption b{color:var(--ink)}
+
+/* proposals */
+.props{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:20px}
+.prop{background:var(--s1);border-radius:16px;padding:18px 20px}
+.prop h3{margin:0 0 6px}
+.prop p,.prop li{font-size:15px;color:var(--ink2)}
+.prop ul{padding-left:18px;margin:8px 0 0}
+.prop li{margin:4px 0}
+.prop b{color:var(--ink)}
+.pages{display:grid;gap:10px;margin-top:20px}
+.pg{display:grid;grid-template-columns:9em minmax(0,1fr);gap:14px;background:var(--s1);border-radius:12px;padding:14px 16px;font-size:15px}
+.pg b{color:var(--acc)}
+.pg span{color:var(--ink2)}
+@media(max-width:600px){.pg{grid-template-columns:1fr;gap:4px}}
+
+/* code */
+.code{position:relative;margin:12px 0 18px}
+.code pre{background:#0d0d0f;border:1px solid var(--line);border-radius:12px;padding:16px;margin:0}
+.code .copy{position:absolute;top:8px;right:8px}
+.steps{display:grid;gap:10px;margin:16px 0;counter-reset:s}
+.st{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:10px;background:var(--s1);border-radius:12px;padding:14px 16px;font-size:15px;color:var(--ink2)}
+.st::before{counter-increment:s;content:counter(s);width:1.8em;height:1.8em;border-radius:50%;background:var(--acc);color:#000;font-weight:700;display:grid;place-items:center}
+.st b{color:var(--ink)}
+footer{padding:36px 0 60px;border-top:1px solid var(--line);font-size:14px;color:var(--ink2)}
+
+/* ============ mockup app (sizes in em so 4K at 100% can scale) ============ */
+.app{--mc:#a3e635;--ms1:#1c1c1e;--ms2:#2c2c2e;--ms3:#3a3a3c;--mg:#8e8e93;--mg2:#636366;font:16px/1.35 Inter,system-ui,sans-serif;color:#fff;background:#000;display:grid;grid-template-columns:15em minmax(0,1fr);width:100%;height:100%;overflow:hidden;text-align:left}
+.app.rail{grid-template-columns:4.75em minmax(0,1fr)}
+@container scr (min-width:3000px){.app{font-size:20px}}
+.app svg.i{width:1.3em;height:1.3em;flex:none}
+.side{background:#0c0c0d;border-right:1px solid #1f1f22;padding:1.6em .9em 1.2em;display:flex;flex-direction:column;gap:.15em}
+.logo{font-weight:800;font-size:1.45em;letter-spacing:-.02em;padding:0 .45em .7em;display:flex;align-items:center;gap:.4em}
+.logo i{width:1.1em;height:1.1em;border-radius:.3em;background:var(--mc);display:block}
+.nv{display:flex;align-items:center;gap:.8em;padding:.62em .75em;border-radius:.65em;color:#c7c7cc;font-size:.95em;white-space:nowrap}
+.nv.on{background:var(--ms1);color:#fff;font-weight:600}.nv.on svg{color:var(--mc)}
+.go{display:flex;align-items:center;justify-content:center;gap:.5em;background:var(--mc);color:#000;font-weight:700;border-radius:.8em;padding:.8em;margin:.3em 0 .8em;font-size:.95em}
+.go svg{fill:#000;stroke:none}
+.sep{height:1px;background:#1f1f22;margin:.7em .4em}
+.scap{font-size:.72em;color:var(--mg2);padding:.2em .9em .3em}
+.side .end{margin-top:auto}
+.who{display:flex;align-items:center;gap:.65em;padding:.6em .75em;font-size:.9em;color:#c7c7cc}
+.who i{width:1.9em;height:1.9em;border-radius:50%;background:#3a3a3c;display:block}
+.rail .side{padding:1.4em .55em;align-items:center}
+.rail .nv{padding:.7em;justify-content:center}.rail .nv span,.rail .scap,.rail .go span,.rail .who span{display:none}
+.rail .logo{padding:0 0 .8em}.rail .logo span{display:none}
+.rail .go{width:2.9em;height:2.9em;border-radius:50%;padding:0}
+.main{padding:2em 2.5em;overflow:hidden;display:flex;flex-direction:column;gap:1.2em}
+.hd{display:flex;align-items:flex-end;justify-content:space-between;gap:1em}
+.hd h1{font-size:2.1em;font-weight:800;letter-spacing:-.02em;margin:0;line-height:1.1}
+.sub{color:var(--mg);font-size:.88em}
+.acts{display:flex;gap:.5em}
+.b{display:inline-flex;align-items:center;gap:.45em;background:var(--ms2);color:#fff;border-radius:.65em;padding:.55em .95em;font-size:.88em;font-weight:500;white-space:nowrap}
+.b.ac{background:var(--mc);color:#000;font-weight:700}.b.ac svg{fill:#000;stroke:none}
+.b.gh{background:none;color:var(--mc)}
+.cd{background:var(--ms1);border-radius:.9em;padding:1.05em 1.2em}
+.ct{display:flex;justify-content:space-between;align-items:center;font-weight:600;margin-bottom:.7em}
+.ct small{font-weight:400;color:var(--mg);font-size:.8em}
+.cap{font-size:.74em;color:var(--mg)}
+.big{font-size:1.9em;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.lk{color:var(--mc);font-size:.82em;font-weight:500}
+.ph{background:#2a2a2d;border-radius:.5em;display:grid;place-items:center;color:#555}
+.ph svg{width:45%;height:45%}
+.row{display:flex;align-items:center;gap:.8em}
+.tile{width:2.3em;height:2.3em;border-radius:.6em;background:var(--mc);color:#000;display:grid;place-items:center;flex:none}
+.tile svg{width:1.2em;height:1.2em}
+.pr{background:rgba(255,214,10,.16);color:#ffd60a;font-size:.68em;font-weight:700;padding:.2em .5em;border-radius:.4em;white-space:nowrap}
+.pb{height:.42em;background:var(--ms2);border-radius:1em;overflow:hidden}.pb i{display:block;height:100%;background:var(--orange,#ff9f0a);border-radius:1em}
+.pb.g i{background:var(--mc)}.pb.bl i{background:#0a84ff}
+svg.ch{width:100%;display:block;overflow:visible}
+
+/* home */
+.home{display:grid;gap:1em;grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:start}
+.home .ca{grid-row:span 2}
+.home .ca,.home .cb,.home .cc{display:flex;flex-direction:column;gap:1em}
+@container scr (min-width:2400px){.home{grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr)}.home .ca{grid-row:auto}}
+.hero{padding:1.4em 1.5em;background:linear-gradient(135deg,#1f2a12,#1c1c1e 55%)}
+.htop{display:flex;justify-content:space-between;align-items:flex-start;gap:1em;margin-bottom:1.1em}
+.htop .h2{font-size:2em;font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:.1em 0}
+.hbody{display:grid;grid-template-columns:minmax(0,1fr) 10.5em;gap:1.4em;align-items:center}
+@container scr (min-width:2400px){.hbody{grid-template-columns:minmax(0,1fr) 13em}}
+.ex{display:grid;grid-template-columns:2.6em minmax(0,1fr) auto auto;gap:.8em;align-items:center;padding:.5em 0;border-top:1px solid #2c2c2e;font-size:.92em}
+.ex:first-child{border-top:0}
+.ex .ph{width:2.6em;height:2.6em}
+.ex .m{color:var(--mg);font-size:.85em}
+.ex .w{color:var(--mg);font-size:.85em;text-align:right;min-width:5.5em}
+.bm{display:flex;flex-direction:column;align-items:center;gap:.5em}
+.bm svg{width:100%}
+.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;gap:.3em}
+.wk div{padding:.35em 0;border-radius:.7em}
+.wk .d{font-size:.72em;color:var(--mg)}.wk .n{font-size:1.15em;font-weight:500;margin:.15em 0}
+.wk .dot{width:.35em;height:.35em;border-radius:50%;background:var(--mc);margin:0 auto}
+.wk .today{background:var(--mc);color:#000}.wk .today .d{color:#000}.wk .today .dot{background:#000}
+.rl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6em}
+@container scr (min-width:2400px){.rl{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.ri{background:var(--ms2);border-radius:.7em;padding:.65em .8em;display:flex;align-items:center;gap:.7em;font-size:.88em}
+.ri .t{font-weight:600}.ri .m{color:var(--mg);font-size:.82em}
+.ri .pr{margin-left:auto}
+.badges{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.4em;margin-top:.8em}
+.badges div{background:var(--ms2);border-radius:.6em;text-align:center;padding:.45em 0;font-size:.8em;font-weight:600}
+.badges .no{color:var(--mg2)}
+.chal{display:grid;gap:.75em}
+.chal .l{display:flex;justify-content:space-between;font-size:.85em;margin-bottom:.3em}
+.chal .l span{color:var(--mg)}
+.year{background:linear-gradient(135deg,#25361a,#1c1c1e)}
+
+/* plan */
+.split{display:grid;gap:1.2em;grid-template-columns:22em minmax(0,1fr);align-items:start}
+.split .c3{grid-column:2}
+@container scr (min-width:2400px){.split.x3{grid-template-columns:22em minmax(0,1fr) 26em}.split .c3{grid-column:auto}}
+.col{display:flex;flex-direction:column;gap:1em}
+.dl .r{display:flex;align-items:center;gap:.8em;padding:.6em .6em;border-radius:.6em;font-size:.9em}
+.dl .r .d{width:2.6em;color:var(--mg);font-size:.85em}
+.dl .r.on{background:var(--ms2)}
+.dl .r .rest{color:var(--mg2)}
+.dl .r .tile{width:1.9em;height:1.9em;border-radius:.5em}
+.tbl{display:grid;grid-template-columns:3em minmax(0,1.6fr) minmax(0,1fr) 6em 7em 6em;gap:0 1em;align-items:center;font-size:.9em}
+.tbl>div{padding:.6em 0;border-top:1px solid #2c2c2e}
+.tbl .h{color:var(--mg);font-size:.8em;border-top:0;padding-top:0}
+.tbl .ph{width:2.6em;height:2.6em}
+.tbl .up{color:var(--mc);font-weight:600}
+.mus .l{display:grid;grid-template-columns:7em minmax(0,1fr) 2em;gap:.7em;align-items:center;font-size:.85em;margin:.45em 0}
+.mus .l span:last-child{color:var(--mg);text-align:right}
+
+/* workout */
+.wbar{display:flex;align-items:center;gap:1.4em}
+.wbar .tm{font-size:1.9em;font-weight:700;font-variant-numeric:tabular-nums}
+.wbar .pbw{flex:1}
+.w3{display:grid;gap:1.2em;grid-template-columns:20em minmax(0,1fr) 24em;align-items:start}
+@container scr (min-width:2400px){.w3{grid-template-columns:23em minmax(0,1fr) 32em}}
+.q .r{display:flex;align-items:center;gap:.75em;padding:.65em .7em;border-radius:.65em;font-size:.88em}
+.q .r .s{width:1.6em;height:1.6em;border-radius:50%;border:2px solid #3a3a3c;display:grid;place-items:center;flex:none}
+.q .r.dn .s{background:var(--mc);border-color:var(--mc);color:#000}
+.q .r.dn .s svg{width:1em;height:1em}
+.q .r.now{background:rgba(163,230,53,.12);box-shadow:inset 0 0 0 1px rgba(163,230,53,.4)}
+.q .r .m{color:var(--mg);font-size:.82em}
+.sets{display:grid;grid-template-columns:3em minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr) 3em;gap:.5em .8em;align-items:center;font-size:.95em}
+.sets .h{color:var(--mg);font-size:.78em}
+.sets .v{background:var(--ms2);border-radius:.55em;padding:.55em .7em;text-align:center;font-weight:600}
+.sets .v.on{box-shadow:inset 0 0 0 2px var(--mc)}
+.sets .k{width:2.3em;height:2.3em;border-radius:.6em;background:var(--ms2);display:grid;place-items:center}
+.sets .k.dn{background:var(--mc);color:#000}
+.sets .dim{color:var(--mg)}
+.sets .rowdn .v{background:rgba(163,230,53,.12)}
+.ring{display:grid;place-items:center;margin:.4em auto .8em;width:11em;height:11em;position:relative}
+@container scr (min-width:2400px){.ring{width:13em;height:13em}}
+.ring svg{position:absolute;inset:0;width:100%;height:100%}
+.ring b{font-size:2.6em;font-variant-numeric:tabular-nums}
+.ring small{display:block;text-align:center;color:var(--mg);font-size:.8em}
+.tbtn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5em}
+.tbtn span{background:var(--ms2);border-radius:.6em;text-align:center;padding:.55em 0;font-size:.85em}
+.vid{aspect-ratio:16/9;width:100%;font-size:.78em;color:#77777c;text-align:center;padding:1em}
+
+/* stats */
+.tabs{display:flex;gap:.3em;background:var(--ms1);border-radius:.7em;padding:.25em;width:max-content}
+.tabs span{padding:.45em 1.3em;border-radius:.5em;font-size:.86em;color:#c7c7cc}
+.tabs .on{background:var(--ms3);color:#fff;font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5em,1fr));gap:.8em}
+.kpis .cd{padding:.85em 1em}
+.kpis .v{font-size:1.45em;font-weight:700;letter-spacing:-.01em;margin-top:.1em;white-space:nowrap}
+.sg{display:grid;gap:1em;grid-template-columns:repeat(auto-fill,minmax(29em,1fr));align-items:start}
+.sg .full{grid-column:1/-1}
+.hm{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,1fr);gap:3px}
+.hm i{aspect-ratio:1;border-radius:2px;background:#26262a;display:block}
+.hm i.a{background:var(--mc)}.hm i.b{background:#6e9a2a}
+.months{display:flex;justify-content:space-between;font-size:.7em;color:var(--mg);margin-top:.4em}
+.vb{display:flex;align-items:flex-end;gap:.35em;height:7.5em}
+.vb i{flex:1;background:var(--mc);border-radius:.25em .25em 0 0;display:block}
+.vb i.dl{background:#5a5a5e}
+.ax{display:flex;justify-content:space-between;font-size:.7em;color:var(--mg);margin-top:.35em}
+.lv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.5em 1em;font-size:.86em}
+.lv span:nth-child(2n){color:var(--mg)}
+
+/* history */
+.hl .g{font-size:.74em;color:var(--mg);margin:.9em .3em .35em}
+.hl .g:first-child{margin-top:0}
+.hl .ri{margin-bottom:.45em;background:var(--ms1)}
+.hl .ri.on{background:var(--ms2);box-shadow:inset 0 0 0 1px rgba(163,230,53,.45)}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.7em;margin:1em 0}
+.facts div{background:var(--ms2);border-radius:.65em;padding:.6em .8em}
+.facts b{display:block;font-size:1.2em}
+.xs{border-top:1px solid #2c2c2e;padding:.8em 0}
+.xs .t{font-weight:600;display:flex;align-items:center;gap:.6em}
+.xs .ss{display:flex;flex-wrap:wrap;gap:.4em;margin-top:.5em}
+.xs .ss span{background:var(--ms2);border-radius:.45em;padding:.25em .6em;font-size:.8em;font-variant-numeric:tabular-nums}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.3em;text-align:center;font-size:.8em}
+.cal .h{color:var(--mg);font-size:.85em}
+.cal div{padding:.45em 0;border-radius:.5em}
+.cal .w{background:rgba(163,230,53,.18);color:var(--mc);font-weight:600}
+.cal .sel{background:var(--mc);color:#000}
+
+/* ============ phase 2 page parts ============ */
+.upd{font-size:14px;color:var(--ink3);margin:10px 0 0}
+.viewer select{font:inherit;font-size:15px;color:var(--ink);background:#0a0a0b;border:1px solid #2a2a2d;border-radius:10px;padding:8px 12px;min-height:40px;max-width:100%}
+.viewer select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.ctrl-l{font-size:12px;color:var(--ink3);display:block;margin-bottom:4px}
+.cgrp{display:flex;flex-direction:column}
+.pick{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.tier-pill{display:inline-block;font-size:12px;font-weight:700;color:#000;background:var(--acc);border-radius:6px;padding:1px 7px;margin-right:6px;vertical-align:1px}
+.tier-pill.sm{background:#5a5a5e;color:#fff}
+.before{border-radius:12px;overflow:hidden;border:1px solid #333;background:#000}
+.before img{width:100%;height:auto;display:block}
+.nobefore{border:1px dashed #3a3a3c;border-radius:12px;padding:28px 22px;color:var(--ink2);font-size:15px;max-width:70ch}
+.nobefore b{color:var(--ink);display:block;margin-bottom:4px}
+.befcap{font-size:14px;color:var(--ink2);margin:8px 2px 0}
+
+/* setting card on the page */
+.setdemo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start;margin-top:20px}
+@media(max-width:820px){.setdemo{grid-template-columns:1fr}}
+.setcard{background:var(--s1);border-radius:16px;padding:16px}
+.facts2{display:grid;gap:10px}
+.facts2 div{background:var(--s1);border-radius:12px;padding:12px 14px;font-size:15px;color:var(--ink2)}
+.facts2 b{color:var(--ink);display:block}
+.devs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:22px;align-items:end}
+.dev{margin:0}
+.dev figcaption{font-size:14px;color:var(--ink2);margin-top:8px}
+.dev figcaption b{color:var(--ink);display:block}
+.bez{background:#1a1a1c;border:1px solid #333;padding:7px;border-radius:26px}
+.bez.tab{border-radius:20px;padding:9px}
+.bez.lap{border-radius:10px;padding:6px 6px 10px}
+.bez .stage{border-radius:19px}
+.bez.tab .stage{border-radius:11px}
+.bez.lap .stage{border-radius:5px}
+.devrow{display:flex;gap:10px;align-items:flex-end}
+.devrow>div{flex:none}
+
+/* tables */
+.tw{overflow-x:auto;margin-top:16px;border-radius:12px;border:1px solid var(--line)}
+table.t{border-collapse:collapse;width:100%;min-width:720px;font-size:14px}
+table.t th,table.t td{text-align:left;padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
+table.t thead th{border-top:0;color:var(--ink3);font-weight:600;font-size:13px;background:var(--s1)}
+table.t td:first-child,table.t th:first-child{white-space:nowrap}
+table.t td b{color:var(--ink)}
+table.t td{color:var(--ink2)}
+table.t .k{color:var(--acc);font-weight:700}
+.rec{background:linear-gradient(135deg,#1f2a12,#121214 60%);border:1px solid #2f3d1e;border-radius:16px;padding:18px 20px;margin-top:18px}
+.rec h3{margin:0 0 6px}
+.rec p{color:var(--ink2);margin:6px 0 0}
+.rec b{color:var(--ink)}
+
+/* all screens grid */
+.allg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:18px}
+.allg figure{margin:0;background:var(--s1);border-radius:12px;padding:8px}
+.allg img{width:100%;height:auto;display:block;border-radius:8px}
+.allg figcaption{font-size:14px;color:var(--ink2);padding:8px 4px 2px}
+.allg figcaption b{color:var(--ink);display:block}
+.allg .btnx{margin:8px 4px 4px;min-height:36px;padding:6px 12px}
+
+/* ============ phase 2 mock parts ============ */
+.app{position:relative}
+.main{position:relative}
+.app .ico{width:1.75em;height:1.75em;border-radius:.45em;display:grid;place-items:center;flex:none;color:#fff}
+.app .ico svg{width:1.05em;height:1.05em}
+.app .ico.dk{color:#000}
+.beta{display:inline-block;font-size:.66em;font-weight:700;letter-spacing:.03em;background:rgba(100,210,255,.16);color:#64d2ff;border-radius:.4em;padding:.12em .45em;margin-left:.5em;vertical-align:.12em;text-transform:uppercase}
+.newb{background:rgba(163,230,53,.16);color:var(--mc)}
+.sw{width:2.7em;height:1.6em;border-radius:1em;background:#3a3a3c;position:relative;flex:none;display:block}
+.sw::after{content:"";position:absolute;top:.17em;left:.17em;width:1.26em;height:1.26em;border-radius:50%;background:#fff}
+.sw.on{background:var(--mc)}.sw.on::after{left:auto;right:.17em}
+.sgm{display:flex;background:var(--ms2);border-radius:.55em;padding:.16em;font-size:.76em;flex:none}
+.sgm span{padding:.3em .8em;border-radius:.42em;color:var(--mg);white-space:nowrap}
+.sgm .on{background:#5a5a5e;color:#fff}
+.chev{color:var(--mg2);font-size:1.1em;line-height:1}
+/* settings in two panes */
+.st2{display:grid;gap:1.6em;grid-template-columns:19em minmax(0,46em);align-items:start}
+.st3{display:grid;gap:1.4em;grid-template-columns:19em minmax(0,1fr) minmax(0,1fr);align-items:start}
+.sl{display:flex;flex-direction:column;gap:.15em}
+.srch{display:flex;align-items:center;gap:.5em;background:var(--ms1);border-radius:.65em;padding:.55em .8em;color:var(--mg);font-size:.88em;margin-bottom:.6em}
+.srch svg{width:1.05em;height:1.05em}
+.srch.on{box-shadow:inset 0 0 0 2px var(--mc);color:#fff}
+.acct{display:flex;gap:.7em;align-items:center;background:var(--ms1);border-radius:.8em;padding:.7em .8em;margin-bottom:.3em}
+.acct i{width:2.3em;height:2.3em;border-radius:50%;background:#3a3a3c;display:block;flex:none}
+.acct b{display:block;font-size:.95em}.acct small{color:var(--mg);font-size:.75em}
+.sl .gh{font-size:.72em;color:var(--mg);margin:.8em .5em .25em}
+.sl .si{display:flex;align-items:center;gap:.65em;padding:.48em .6em;border-radius:.6em;font-size:.9em}
+.sl .si.on{background:var(--ms2);font-weight:600}
+.sl .si small{margin-left:auto;color:var(--mg);font-size:.78em;white-space:nowrap;font-weight:400}
+.sp h2{font-size:1.55em;font-weight:800;letter-spacing:-.01em;margin:0 0 .15em}
+.sp .crumb{font-size:.8em;color:var(--mc);margin-bottom:.3em}
+.grp{font-size:.74em;color:var(--mg);margin:1.1em .3em .4em}
+.lst{background:var(--ms1);border-radius:.9em;overflow:hidden}
+.lr{display:flex;align-items:center;gap:.8em;padding:.68em .9em;border-top:1px solid #2a2a2d;font-size:.9em}
+.lr:first-child{border-top:0}
+.lr .tx{flex:1}
+.lr .tx small{display:block;color:var(--mg);font-size:.8em;margin-top:.1em}
+.lr .val{color:var(--mg);white-space:nowrap}
+.lr.red .tx{color:#ff453a}
+.lr.hl{background:rgba(163,230,53,.07);box-shadow:inset 0 0 0 2px rgba(163,230,53,.6);border-radius:.9em}
+.lr .ok{color:var(--mc);font-size:.8em;display:flex;align-items:center;gap:.3em;margin-top:.25em}
+.lr .ok svg{width:1em;height:1em}
+.foot{font-size:.74em;color:var(--mg);margin:.45em .4em 0;max-width:46em}
+.sws{display:flex;gap:.55em;flex-wrap:wrap;padding:.2em 0 .1em}
+.sws i{width:1.55em;height:1.55em;border-radius:50%;display:block}
+.sws i.on{box-shadow:0 0 0 2px #000,0 0 0 4px #fff}
+.chips{display:flex;flex-wrap:wrap;gap:.4em}
+.chips span{background:var(--ms2);border-radius:2em;padding:.3em .8em;font-size:.8em;color:#d1d1d6;white-space:nowrap}
+.chips span.on{background:var(--mc);color:#000;font-weight:600}
+.panel{background:var(--ms1);border-radius:.9em;padding:1.1em 1.2em}
+.panel h3{margin:0 0 .4em;font-size:1.1em}
+.panel p{margin:.4em 0;color:var(--mg);font-size:.86em;line-height:1.45}
+.res .lr .tx small{color:var(--mc)}
+mark.q{background:rgba(163,230,53,.25);color:#fff;border-radius:.2em;padding:0 .1em}
+/* library */
+.lib{display:grid;gap:1.2em;grid-template-columns:14em minmax(0,1fr) 24em;align-items:start}
+.flt .fh{font-size:.74em;color:var(--mg);margin:.9em .2em .4em}
+.flt .fh:first-child{margin-top:0}
+.flt .fi{display:flex;justify-content:space-between;padding:.42em .6em;border-radius:.5em;font-size:.86em}
+.flt .fi.on{background:var(--ms2);font-weight:600}
+.flt .fi span{color:var(--mg);font-size:.85em}
+.xg{display:grid;grid-template-columns:repeat(auto-fill,minmax(11.5em,1fr));gap:.8em}
+.xc{background:var(--ms1);border-radius:.8em;overflow:hidden}
+.xc.on{box-shadow:inset 0 0 0 2px var(--mc)}
+.xc .ph{aspect-ratio:4/3;border-radius:0}
+.xc .t{padding:.55em .75em .1em;font-size:.84em;font-weight:600}
+.xc .m{padding:0 .75em .65em;font-size:.72em;color:var(--mg)}
+.bar2{display:flex;gap:.6em;align-items:center}
+.bar2 .srch{flex:1;margin:0}
+/* muscles */
+.musg{display:grid;gap:1.2em;grid-template-columns:minmax(0,1fr) 26em;align-items:start}
+.bodyfig{display:grid;grid-template-columns:1fr 1fr;gap:1em;justify-items:center;padding:.5em 0}
+.bodyfig svg{width:min(100%,15em);height:auto}
+.ml{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.1em .8em;font-size:.86em}
+.ml span{padding:.42em .3em;border-top:1px solid #2a2a2d}
+.ml span:nth-child(2n){color:var(--mg);text-align:right}
+.ml .on{color:var(--mc);font-weight:600}
+/* misc pages */
+.g2{display:grid;gap:1.2em;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:start}
+.g2e{display:grid;gap:1.2em;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+.pct{display:grid;grid-template-columns:4em 1fr auto;font-size:.84em}
+.pct span{padding:.38em .2em;border-top:1px solid #2a2a2d}
+.pct span:nth-child(3n+2){font-weight:700}
+.pct span:nth-child(3n){color:var(--mg);text-align:right}
+.inp{display:flex;align-items:center;justify-content:space-between;background:var(--ms2);border-radius:.6em;padding:.5em .9em;font-weight:600;margin:.5em 0}
+.inp i{font-style:normal;color:var(--mg)}
+.empty{border:1.5px dashed #3a3a3c;border-radius:.9em;display:grid;place-items:center;text-align:center;color:var(--mg);padding:2.4em 1em;font-size:.9em}
+.empty svg{width:1.8em;height:1.8em;margin-bottom:.4em}
+.mrow{display:grid;grid-template-columns:6.5em repeat(4,minmax(0,1fr));gap:.3em .8em;font-size:.82em}
+.mrow span{padding:.45em 0;border-top:1px solid #2a2a2d}
+.mrow .h{color:var(--mg);font-size:.85em;border-top:0}
+.kv{display:flex;justify-content:space-between;font-size:.86em;padding:.45em 0;border-top:1px solid #2a2a2d}
+.kv span:last-child{color:var(--mg)}
+.chk{display:flex;gap:.7em;align-items:flex-start;padding:.75em .2em;border-top:1px solid #2a2a2d;font-size:.88em}
+.chk:first-child{border-top:0}
+.chk svg{color:var(--mc);margin-top:.1em}
+.chk small{display:block;color:var(--mg);font-size:.82em;margin-top:.15em}
+.btn-big{background:var(--mc);color:#000;font-weight:700;text-align:center;border-radius:.8em;padding:.8em;margin-top:1em}
+.btn-txt{color:var(--mc);text-align:center;padding:.6em;font-size:.9em}
+.wkb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.4em;margin-top:.6em}
+.wkb div{background:var(--ms2);border-radius:.5em;padding:.5em;font-size:.76em;text-align:center}
+.wkb div b{display:block;font-size:1.15em}
+.wkb .dl{color:var(--mg)}
+/* circuit */
+.cir{display:grid;gap:1.2em;grid-template-columns:18em minmax(0,1fr) 22em;align-items:stretch;flex:1}
+.bigclock{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5em;background:radial-gradient(circle at 50% 40%,#2a3d12,#1c1c1e 65%);border-radius:1em;padding:1.5em}
+.bigclock .ph2{font-size:.95em;font-weight:700;color:var(--mc);letter-spacing:.08em;text-transform:uppercase}
+.bigclock .tm2{font-size:7em;font-weight:800;font-variant-numeric:tabular-nums;line-height:1;letter-spacing:-.03em}
+.bigclock .nm{font-size:1.5em;font-weight:700}
+.bigclock .rd{color:var(--mg)}
+/* coach, trainer, admin */
+.tabs2{display:flex;gap:.3em;flex-wrap:wrap}
+.tabs2 span{padding:.45em 1em;border-radius:.55em;font-size:.86em;color:#c7c7cc;background:var(--ms1)}
+.tabs2 .on{background:var(--ms3);color:#fff;font-weight:600}
+.ut{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.7fr) minmax(0,.7fr);gap:0 1em;font-size:.86em;align-items:center}
+.ut>span{padding:.6em 0;border-top:1px solid #2a2a2d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ut .h{color:var(--mg);font-size:.8em;border-top:0}
+.ut .sel{color:var(--mc);font-weight:600}
+.av{display:inline-block;width:1.7em;height:1.7em;border-radius:50%;background:#3a3a3c;vertical-align:middle;margin-right:.55em}
+.tag{font-size:.7em;font-weight:700;border-radius:.4em;padding:.15em .5em;background:var(--ms2);color:#d1d1d6}
+.tag.o{background:rgba(255,159,10,.18);color:#ff9f0a}
+.tag.g{background:rgba(163,230,53,.16);color:var(--mc)}
+/* drawer and menu */
+.drawer{position:absolute;top:0;right:0;bottom:0;width:30em;background:#161618;border-left:1px solid #2c2c2e;box-shadow:-30px 0 60px rgba(0,0,0,.55);padding:1.6em 1.6em;display:flex;flex-direction:column;gap:.8em;z-index:3;border-radius:1.2em 0 0 1.2em}
+.dimmed{opacity:.38}
+.dhd{display:flex;justify-content:space-between;align-items:center}
+.dhd b{font-size:1.25em}
+.xb{width:2em;height:2em;border-radius:50%;background:var(--ms2);display:grid;place-items:center}
+.xb svg{width:1em;height:1em}
+.wt{display:flex;align-items:center;justify-content:center;gap:1.2em;margin:.6em 0}
+.wt b{font-size:3em;font-weight:700;letter-spacing:-.02em}
+.wt i{width:2.4em;height:2.4em;border-radius:50%;background:var(--ms2);display:grid;place-items:center;font-style:normal;font-size:1.1em}
+.sld{height:.35em;background:#3a3a3c;border-radius:1em;position:relative;margin:.8em 0}
+.sld::before{content:"";position:absolute;left:0;top:0;bottom:0;width:26%;background:var(--mc);border-radius:1em}
+.sld::after{content:"";position:absolute;left:26%;top:50%;width:1.3em;height:1.3em;margin:-.65em 0 0 -.65em;background:#fff;border-radius:50%}
+.menu{position:absolute;top:4.6em;right:2.5em;width:23em;background:#232325;border:1px solid #333;border-radius:.9em;box-shadow:0 20px 50px rgba(0,0,0,.6);padding:.35em;z-index:3}
+.menu .mi{display:flex;gap:.7em;align-items:center;padding:.55em .65em;border-radius:.55em;font-size:.88em}
+.menu .mi small{display:block;color:var(--mg);font-size:.8em}
+.menu .mi.on{background:var(--ms3)}
+.menu .ms{height:1px;background:#333;margin:.3em .4em}
+.menu .ico{width:1.6em;height:1.6em;background:var(--ms2)}
+.qchips{display:none;gap:.4em}
+.qchips span{width:2em;height:2em;border-radius:50%;border:2px solid #3a3a3c;display:grid;place-items:center;font-size:.8em}
+.qchips .d{background:var(--mc);border-color:var(--mc);color:#000}
+.qchips .n{border-color:var(--mc)}
+
+/* ---------- Bootstrap tiers inside the mockups (the frame is the screen) ---------- */
+@container scr (max-width:1399.98px){
+ .w3{grid-template-columns:minmax(0,1fr) 22em}
+ .w3>.q{display:none}
+ .qchips{display:flex}
+ .lib{grid-template-columns:12.5em minmax(0,1fr) 21em}
+ .musg{grid-template-columns:minmax(0,1fr) 22em}
+ .st3{grid-template-columns:17em minmax(0,1fr)}
+ .st3>.mid{display:none}
+ .cir{grid-template-columns:15em minmax(0,1fr) 18em}
+}
+@container scr (max-width:1199.98px){
+ .app{grid-template-columns:4.75em minmax(0,1fr)}
+ .app .side{padding:1.4em .55em;align-items:center}
+ .app .nv{padding:.7em;justify-content:center}
+ .app .nv span,.app .scap,.app .go span,.app .who span,.app .logo span{display:none}
+ .app .logo{padding:0 0 .8em}
+ .app .go{width:2.9em;height:2.9em;border-radius:50%;padding:0}
+ .lg-hide{display:none!important}
+ .lib{grid-template-columns:minmax(0,1fr) 19em}
+ .st2{grid-template-columns:16.5em minmax(0,1fr)}
+ .st3{grid-template-columns:16.5em minmax(0,1fr)}
+ .split{grid-template-columns:19em minmax(0,1fr)}
+ .split.h27{grid-template-columns:21em minmax(0,1fr)}
+ .home{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+ .hbody{grid-template-columns:minmax(0,1fr) 8em}
+ .tbl{grid-template-columns:2.6em minmax(0,1.6fr) minmax(0,1fr) 4.5em 5.5em}
+ .tbl>.lgx{display:none}
+ .cir{grid-template-columns:minmax(0,1fr) 17em}
+ .cir>.stl{display:none}
+ .musg{grid-template-columns:minmax(0,1fr) 19em}
+ .ut{grid-template-columns:minmax(0,1.5fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.7fr)}
+ .ut>.lgx{display:none}
+}
+@container scr (max-width:991.98px){
+ .main{padding:1.5em 1.5em;gap:1em}
+ .md-hide{display:none!important}
+ .home,.split,.split.h27,.w3,.g2,.g2e,.musg,.cir,.lib{grid-template-columns:minmax(0,1fr)}
+ .home .ca{grid-row:auto}
+ .split .c3{grid-column:auto}
+ .sg{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .sg>.cd{min-width:0}
+ .st2,.st3{grid-template-columns:14.5em minmax(0,1fr);gap:1.1em}
+ .sl .si small{display:none}
+ .hd{flex-wrap:wrap}
+ .kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .kpis>.cd:nth-child(n+7){display:none}
+ .det{position:absolute;top:0;right:0;bottom:0;width:64%;background:#0f0f10;padding:1.5em;box-shadow:-30px 0 60px rgba(0,0,0,.6);border-left:1px solid #2a2a2d;border-radius:1.2em 0 0 1.2em;overflow:hidden;z-index:2;display:flex;flex-direction:column;gap:1em}
+ .drawer{width:78%}
+ .menu{right:1.5em}
+}
+
+/* phone-layout mock (settings in each app) */
+.app.pmk{display:block;padding:0 .85em;font-size:15px}
+.pmk .sbar{display:flex;justify-content:space-between;font-size:.8em;font-weight:600;padding:.85em .6em .4em}
+.pmk .ph1{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin:.4em 0 .8em;font-size:.95em}
+.pmk .ph1 b{text-align:center}
+.pmk .ph1 span{color:var(--mc);font-size:.92em}
+.pmk .lr{padding:.6em .75em;font-size:.86em}
+.pmk .tbar{position:absolute;left:50%;bottom:1.3em;transform:translateX(-50%);display:flex;gap:1.15em;background:#1c1c1e;border:1px solid #2c2c2e;border-radius:1.4em;padding:.5em 1.15em;align-items:center}
+.pmk .tbar i{width:1.35em;height:1.35em;border-radius:.4em;background:#3a3a3c;display:block}
+.pmk .tbar i.go2{width:2.3em;height:2.3em;border-radius:50%;background:var(--mc)}
+.pmk .tbar i.on{background:var(--mc)}
+.app.rowd{display:block;height:auto;background:none;font-size:16px;overflow:visible}
+.lr .nt{color:#ffd60a;font-size:.8em;margin-top:.25em}
+/* home extras */
+.adv{background:linear-gradient(135deg,#3b1e1e,#1c1c1e 50%,#1b2c1b)}
+.advb{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:.25em;margin-top:.7em}
+.advb i{height:.3em;border-radius:1em;background:#3a3a3c;display:block}
+.advb i.d{background:#6a6a6e}.advb i.t{background:#ff453a}
+.lg-show{display:none!important}
+@container scr (max-width:1199.98px){.lg-show{display:flex!important}}
+.rc{display:grid;grid-template-columns:repeat(auto-fill,minmax(15em,1fr));gap:.9em}
+.rc .cd{display:flex;flex-direction:column;gap:.6em}
+.rc .cd.on{box-shadow:inset 0 0 0 2px rgba(163,230,53,.6)}
+.rc .row .t{font-weight:700}
+.lnk{color:var(--mc);font-size:.92em;display:flex;align-items:center;gap:.4em}
+.lnk svg{width:1.1em;height:1.1em}
+.drg{color:var(--mg2)}
+/* iPhone Duo */
+.pmk .pmh{margin:.3em .2em .8em}.pmk .pmh h1{font-size:1.7em;margin:.05em 0 0;font-weight:800}
+.pmk .cd{margin-bottom:.7em;padding:.85em .95em}
+.pmk .ex{font-size:.86em}
+.pmk.wide{padding:0 1.4em}
+.app.fold .split{grid-template-columns:calc(50cqw - 4.75em - 1.5em - 1.25em) minmax(0,1fr)!important;gap:2.5em}
+.app.fold .det{position:static!important;width:auto!important;inset:auto!important;box-shadow:none!important;transform:none!important;background:none!important;padding:0!important;border:0!important;border-radius:0!important}
+.app.fold::after{content:"";position:absolute;top:0;bottom:0;left:calc(50% - .8em);width:1.6em;background:linear-gradient(90deg,transparent,rgba(255,255,255,.07) 45%,rgba(255,255,255,.07) 55%,transparent);pointer-events:none}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:22px;margin:18px 0 8px;align-items:end}
+.duo figure{margin:0}
+.duo figcaption{font-size:.86rem;color:var(--ink2);margin-top:8px;line-height:1.45}
+.duo figcaption b{display:block;color:var(--ink);margin-bottom:2px}
+/* Home hero buttons: own row on tablets and up to 1400px, so they never squeeze the title */
+.hero .hacts{flex-direction:row-reverse;flex:none}
+@container scr (max-width:1399.98px){
+ .hero .htop{flex-direction:column;align-items:stretch;gap:.9em}
+ .hero .hacts{flex-direction:row;flex-wrap:wrap;gap:.6em}
+ .hero .hacts .b.ac{flex:1 1 12em;justify-content:center;padding:.75em 1em;font-size:.95em}
+ .hero .hacts .b.gh{flex:0 1 auto;justify-content:center}
+}
+/* rail: one 2.9em box and one 1.4em glyph for every item */
+.app.rail .side .nv,.app.rail .side .go,.app.rail .side .who,.app.rail .side .logo{box-sizing:border-box;width:2.9em;height:2.9em;min-height:0;padding:0;margin:0;display:flex;align-items:center;justify-content:center;gap:0;font-size:1em;border-radius:.8em;flex:none}
+.app.rail .side .nv svg.i,.app.rail .side .go svg.i{width:1.4em;height:1.4em;stroke-width:1.8}
+.app.rail .side .go{border-radius:50%;margin:.35em 0 .6em}
+.app.rail .side .go svg.i{width:1.25em;height:1.25em;transform:translateX(.08em)}
+.app.rail .side .who i{width:1.7em;height:1.7em}
+.app.rail .side .logo i{width:1.5em;height:1.5em;border-radius:.4em}
+.app.rail .side .logo{margin-bottom:.5em}
+.app.rail .side{gap:.3em}
+.app.rail .side .sep{width:2.2em;margin:.5em auto}
+.app.rail .side .end{display:flex;flex-direction:column;align-items:center;gap:.3em}
+@container scr (max-width:1199.98px){
+.app .side .nv,.app .side .go,.app .side .who,.app .side .logo{box-sizing:border-box;width:2.9em;height:2.9em;min-height:0;padding:0;margin:0;display:flex;align-items:center;justify-content:center;gap:0;font-size:1em;border-radius:.8em;flex:none}
+.app .side .nv svg.i,.app .side .go svg.i{width:1.4em;height:1.4em;stroke-width:1.8}
+.app .side .go{border-radius:50%;margin:.35em 0 .6em}
+.app .side .go svg.i{width:1.25em;height:1.25em;transform:translateX(.08em)}
+.app .side .who i{width:1.7em;height:1.7em}
+.app .side .logo i{width:1.5em;height:1.5em;border-radius:.4em}
+.app .side .logo{margin-bottom:.5em}
+.app .side{gap:.3em}
+.app .side .sep{width:2.2em;margin:.5em auto}
+.app .side .end{display:flex;flex-direction:column;align-items:center;gap:.3em}
+}
+/* one gap between stacked groups inside a card, at every size */
+.app .cd > .chips:not(:last-child),.app .cd > .g2e:not(:last-child){margin-bottom:.9em}
+.app .cd .g2e .inp{margin-bottom:0}
+.app .cd > .big + svg.ch{margin-top:.8em}
+.app .lr .tx .sws{margin-top:.6em}
+.app .lr .tx .chips{margin-top:.6em!important}
+/* page headers inside cards: actions wrap under the title instead of squeezing it */
+.app .cd:not(.hero) .htop{flex-wrap:wrap;align-items:center}
+.app .cd:not(.hero) .htop>:first-child{flex:1 1 16em;min-width:0}
+.app .cd:not(.hero) .htop>.acts{flex:none}
+.app .wkb{margin-top:.9em}
+.app .b.ac svg.i{fill:none;stroke:currentColor;stroke-width:2.2}
+</style>
+</head>
+<body>
+<header class="top wrap">
+  <h1>openGym on a desktop screen</h1>
+  <p class="lede">A proposal for an <b>opt-in desktop layout</b>: a sidebar and side-by-side pages for every screen in openGym, sized by <b>Bootstrap's breakpoints</b>. It sits behind a <b>Beta setting that is off by default</b>, in the web app and in the iOS, iPadOS and Android apps, and it's only meant for computers, folding phones and tablets.</p>
+  <p class="upd">Updated 15 December 2026 for openGym v1.4.7 (main at commit 1160bc00). The 11 December version covered five pages; this one covers every menu, with a screenshot of each from the public demo.</p>
+</header>
+
+<div class="wrap">
+<nav class="toc" aria-label="Sections">
+  <a href="#setting">The setting</a><a href="#detect">Phones</a><a href="#duo">iPhone Duo</a><a href="#mockups">Mockups</a><a href="#breakpoints">Breakpoints</a><a href="#devices">Devices</a><a href="#every-size">Every size</a><a href="#today">The app today</a><a href="#changes">What changes</a><a href="#build">How to build it</a>
+</nav>
+
+<section id="setting">
+  <h2>Off unless you switch it on</h2>
+  <p>The desktop layout is one new row in <b>Settings → Look &amp; Home</b>, right under Text size. It's off by default and marked Beta, so nobody's app changes until they choose it. With it off, every screen keeps today's layout, including the existing tweaks at 640, 900 and 1000 pixels.</p>
+  <div class="setdemo">
+    <div class="setcard" id="rowDemo"></div>
+    <div class="facts2">
+      <div><b>Label</b>Desktop layout, with a Beta badge.</div>
+      <div><b>Description under it</b>"Sidebar and side-by-side pages on wide screens. Only for desktop, folding phones and tablets: a phone screen keeps its usual layout."</div>
+      <div><b>Status line, once it's on</b>"In use on this screen". On a phone screen, including a folding phone while it's folded: "Not in use on a phone screen. A folding phone switches when you open it." In a window that's too small: "Not in use here: this window is too narrow."</div>
+      <div><b>Kept per device</b>Like Text size, it's saved on the device and not synced, so switching it on at a computer doesn't change the iPad.</div>
+      <div><b>Same switch in every app</b>The iOS, iPadOS and Android apps run the same web code inside Capacitor, so one setting covers all of them.</div>
+    </div>
+  </div>
+  <h3>The same row in each app</h3>
+  <p>On a phone screen the switch can be on, but the app does nothing until the screen is wide enough. A folding phone keeps the phone layout while folded, switches to the desktop layout when you open it, and goes back when you close it, without restarting.</p>
+  <div class="devs" id="devs"></div>
+</section>
+
+<div class="viewer" id="mockups">
+  <div class="ctrls">
+    <div class="cgrp"><label class="ctrl-l" for="scrSel">Screen</label><div class="pick"><select id="scrSel"></select><button class="btnx" id="sPrev" type="button" aria-label="Previous screen">‹</button><button class="btnx" id="sNext" type="button" aria-label="Next screen">›</button></div></div>
+    <div class="cgrp"><span class="ctrl-l">Show</span><div class="seg" id="modeSeg" role="group" aria-label="Show"><button type="button" data-id="new">Desktop layout on</button><button type="button" data-id="old">Today (setting off)</button></div></div>
+    <button class="btnx" id="zoomBtn" type="button">View at 100%</button>
+  </div>
+  <div class="cgrp" style="margin-bottom:12px"><span class="ctrl-l">Screen size</span><div class="seg" id="sizeSeg" role="group" aria-label="Screen size"></div></div>
+  <div id="newView">
+    <div class="win"><div class="chrome"><i></i><i></i><i></i><span id="chromeLbl"></span></div><div class="stage" id="stage"><div class="frame" id="frame"></div></div></div>
+    <p class="sizeinfo" id="sizeInfo"></p>
+  </div>
+  <div id="oldView" hidden></div>
+  <div class="notes" id="scrNotes"></div>
+</div>
+
+<section id="detect">
+  <h2>On a phone screen it does nothing</h2>
+  <p>With the setting on, openGym checks the screen before it changes anything. A standard phone screen, or a phone shape, keeps the normal phone layout. That includes a folding phone while it's folded. The desktop layout starts only once the device opens out to a wide screen.</p>
+  <div class="rec">
+    <h3>Three checks, in this order</h3>
+    <ol>
+      <li><b>Is the screen a phone's size?</b> If the screen's short side is under 600 CSS pixels, it's a phone. That's the line Android itself uses for tablets (600dp). Phones are 320 to 430 wide, and a folded Galaxy Z Fold about 344 to 412.</li>
+      <li><b>Is it a phone's shape?</b> On a touch screen, a screen taller than 16:9 (ratio 1.8 or more) counts as a phone. Phones are 19.5:9 to 22:9, and a folded Fold is about 21:9 or narrower. Tablets are 4:3 to 16:10, and an open Fold is close to square. The shape test is skipped with a mouse or trackpad, so a 21:9 ultrawide monitor still gets the desktop layout.</li>
+      <li><b>Is the window wide and tall enough?</b> Only then do the Bootstrap tiers apply: at least 768 wide and 540 tall. This covers a small browser window on a computer and iPad Split View.</li>
+    </ol>
+    <p>The first two look at the <b>screen</b>, not the window, so a narrow browser window on a monitor isn't mistaken for a phone. It just stays in the phone layout until the window is widened.</p>
+  </div>
+  <h3>It switches live</h3>
+  <p>The checks run again whenever the screen or window changes: opening or closing a folding phone, turning an iPad, Split View and Stage Manager, and resizing a browser window. The app listens for the window resize, for the screen's orientation change and for the Bootstrap width queries. On Android the main activity already handles screen size changes, so the page resizes in place and keeps a workout running. Nothing is lost when the layout changes, because only the CSS class on the page changes.</p>
+  <div class="tw"><table class="t" id="detTable"></table></div>
+</section>
+
+<section id="duo">
+  <h2>iPhone Duo</h2>
+  <p>Apple's iPhone Duo is its first foldable iPhone: one phone with a 5.4-inch outer display and a 7.6-inch inner display that opens like a book. The rule above already covers it. Closed, it's a phone screen, so openGym keeps the phone layout. Opened sideways, it gets the desktop layout.</p>
+  <div class="tw"><table class="t" id="duoTable"></table></div>
+  <p class="small">Pixels, inches and the body sizes are from Apple's iPhone Duo pages. Apple gives no sizes in points, so the point sizes here assume the usual 3× scale of a high-density iPhone. They need checking in Xcode's simulator before anyone builds on them.</p>
+  <div class="duo" id="duoDevs"></div>
+  <h3>How iOS tells the app</h3>
+  <ul>
+    <li><b>Size classes:</b> Apple's design guide gives the outer display a compact width and the inner display a regular width. Opening or closing moves the app between them while it keeps running.</li>
+    <li><b>The page resizes:</b> the openGym iOS app is web code inside Capacitor's web view, so a change of display or a turn arrives as a window resize and a change in the width queries. <code>watchScreen</code> from the build notes runs the phone checks again on each one.</li>
+    <li><b>To test on the device:</b> whether the web view's <code>screen</code> size follows the display in use. If it reports the same size on both, a small Capacitor plugin should pass the horizontal size class to the page instead, and the phone check should use it.</li>
+    <li><b>Partly folded:</b> iOS marks the fold as a reserved region (<code>UIView.reservedRegions</code>). The same plugin could pass its position as CSS variables, so History or Plan splits at the fold, as Notes and Mail do. Apple's pages don't say whether web content gets the fold by itself.</li>
+    <li><b>Orientation:</b> the app's <code>Info.plist</code> already allows portrait and both landscape sides on iPhone, so no change is needed there. Apple says an app built with Xcode 26 or earlier doesn't extend under the status bar and camera on iPhone Duo, so the iOS build should use the newest Xcode.</li>
+    <li><b>Same direction as Apple:</b> on the inner display held sideways, iOS puts bars on the side, and openGym's icon rail sits on the side too. Mail shows a list and the open email side by side, like History and Plan here.</li>
+  </ul>
+</section>
+
+<section id="breakpoints">
+  <h2>Sized by Bootstrap's breakpoints</h2>
+  <p>Once a screen passes the phone checks, the layout steps up at Bootstrap's five widths: 576, 768, 992, 1200 and 1400 pixels. Below 768 it's always today's phone layout, setting or not. A window also needs to be at least 540 pixels tall.</p>
+  <div class="rec">
+    <h3>Use Bootstrap's breakpoint values, not the Bootstrap library</h3>
+    <p>openGym doesn't use Bootstrap today. It has its own cards, rows, buttons and colour tokens in about 5,000 lines of <code>index.css</code>. Adding the library would bring its own reset and component styles on top of those, so every screen would need checking, and its class names would sit unused.</p>
+    <p>The values alone are <b>five numbers in one file</b>, shared by the CSS and by JavaScript. The layout lines up with Bootstrap's tiers, and nothing else in the app changes.</p>
+  </div>
+  <div class="tw"><table class="t" id="tierTable"></table></div>
+  <h3>What each screen does at each tier</h3>
+  <div class="tw"><table class="t" id="pageTable"></table></div>
+</section>
+
+<section id="devices">
+  <h2>Devices and the tier they land in</h2>
+  <p>What counts is the width in CSS pixels that the app or browser window gets. Folding phone sizes vary by model, so those rows are approximate. On an iPad, Split View and Stage Manager change the window width, and the layout follows the window.</p>
+  <div class="tw"><table class="t" id="devTable"></table></div>
+</section>
+
+<section id="every-size">
+  <h2>The same screen at every size</h2>
+  <p>One layout covers every size. Pick a screen in the mockups above to change these too.</p>
+  <div class="multi" id="multi"></div>
+</section>
+
+<section id="today">
+  <h2>Every screen today</h2>
+  <p>These are the public demo, v1.4.7, in a 1920px wide browser window on Tuesday 15 December, with the demo's sample data. Pages keep a 520 to 640px column, a few go to about 830px, and the floating tab bar covers the bottom of the content. Exercise pictures and clips are blurred or covered, because their license doesn't allow copying them out of openGym.</p>
+  <div class="allg" id="allg"></div>
+  <h3>How much of the screen the content uses</h3>
+  <div class="fill" id="fill"></div>
+  <div class="legend"><span><i style="background:#5a5a5e"></i>Today, most pages (640px)</span><span><i style="background:#8a8a8e"></i>Today, Stats, Tools, Muscles and History (about 830px)</span><span><i style="background:var(--acc)"></i>Desktop layout on</span></div>
+</section>
+
+<section id="changes">
+  <h2>What changes when it's on</h2>
+  <div class="props">
+    <div class="prop"><h3>1. A sidebar or an icon rail</h3><p>The floating tab bar gives way to a left bar.</p><ul><li><b>768 to 1199px:</b> a 76px icon rail.</li><li><b>From 1200px:</b> a full sidebar with labels.</li><li><b>More at hand:</b> History, Muscles, Coach and Settings get their own items, and Start or Resume stays the big green button.</li></ul></div>
+    <div class="prop"><h3>2. Lists beside their details</h3><p>Plan, History, Exercises, Programmes, Settings and the trainer's members show the list and the chosen item side by side from 992px. At 768 to 991px the item slides in from the right over the list.</p></div>
+    <div class="prop"><h3>3. Sheets become drawers and menus</h3><p>Bottom sheets open as a drawer on the right, and the workout's options become a menu under the ⋯ button. Small confirmations stay as centred dialogs.</p></div>
+    <div class="prop"><h3>4. Room for big screens</h3><ul><li><b>From 1400px:</b> the workout shows three panes and Stats a card grid.</li><li><b>From a 2400px page:</b> a third column for side panels.</li><li><b>From 3000px:</b> the interface grows by 25%, on top of Text size.</li></ul></div>
+  </div>
+  <div class="pages" id="pageList"></div>
+</section>
+
+<section id="build">
+  <h2>How to build it</h2>
+  <p>Everything new sits behind one class on <code>&lt;html&gt;</code> that only the setting adds, so with it off the app is exactly what it is today. The pieces below follow patterns already in the code.</p>
+
+  <h3>1. The setting, next to Text size</h3>
+  <p><code>lib/display-prefs.js</code> already keeps Motion and Text size per device and applies them to <code>&lt;html&gt;</code>. The desktop layout fits there, with the breakpoints beside it.</p>
+  <div class="code"><button class="btnx copy" type="button">Copy</button><pre><code>// lib/display-prefs.js
+// Bootstrap's breakpoints. Only the values: openGym doesn't load Bootstrap itself.
+export const BP = { sm: 576, md: 768, lg: 992, xl: 1200, xxl: 1400 }
+// A window must be at least md wide and this tall before any tier applies.
+export const WIDE_MIN_HEIGHT = 540
+export const WIDE_QUERY = `(min-width: ${BP.md}px) and (min-height: ${WIDE_MIN_HEIGHT}px)`
+
+// A phone screen keeps the phone layout even with the setting on.
+// It looks at the screen, not the window, so a small browser window isn't a phone.
+export const PHONE_MAX_SHORT_SIDE = 599   // Android's tablet line is 600dp
+export const PHONE_MIN_RATIO = 1.8        // taller than 16:9: phones are 19.5:9 to 22:9
+export function isPhoneScreen(win = globalThis) {
+  const s = win.screen
+  if (!s?.width) return false
+  const short = Math.min(s.width, s.height), long = Math.max(s.width, s.height)
+  if (short &lt;= PHONE_MAX_SHORT_SIDE) return true          // phones, folding phones while folded
+  const touch = win.matchMedia?.('(pointer: coarse)').matches
+  return !!touch &amp;&amp; long / short &gt;= PHONE_MIN_RATIO        // tall touch screens; never an ultrawide monitor
+}
+
+// Desktop layout is in use: the setting is on and this isn't a phone screen.
+// The Bootstrap tiers in desktop.css then decide the rest from the window size.
+export const desktopActive = (d = readDisplay(), win = globalThis) =&gt;
+  d.layout === 'desktop' &amp;&amp; !isPhoneScreen(win)
+
+export function readDisplay() {
+  …
+  return {
+    motion: …, text: …,
+    // Settings → Look &amp; Home → Desktop layout (Beta). Off unless switched on on this device.
+    layout: v?.layout === 'desktop' ? 'desktop' : 'phone',
+  }
+}
+
+export function applyDisplay(d = readDisplay(), { save = false, win = globalThis } = {}) {
+  …
+  const on = desktopActive(d, win)
+  root.classList.toggle('desktop-layout', on)
+  // Text size sets the root font size inline, so the 4K step multiplies it here, not in CSS.
+  const big = on &amp;&amp; win.matchMedia?.('(min-width: 3000px)').matches
+  const k = textScaleFor(d.text, win) * (big ? 1.25 : 1)
+  …
+  if (save) localStorage.setItem(KEY, JSON.stringify({ motion: d.motion, text: d.text, layout: d.layout }))
+}
+
+// Run the checks again when a folding phone opens or closes, an iPad turns,
+// or a window is resized. Call once at start-up, next to the first applyDisplay().
+export function watchScreen(win = globalThis) {
+  let raf = 0
+  const again = () =&gt; { cancelAnimationFrame(raf); raf = requestAnimationFrame(() =&gt; applyDisplay()) }
+  win.addEventListener('resize', again)
+  win.screen?.orientation?.addEventListener?.('change', again)
+  win.matchMedia(WIDE_QUERY).addEventListener('change', again)
+  return () =&gt; { win.removeEventListener('resize', again); win.screen?.orientation?.removeEventListener?.('change', again) }
+}</code></pre></div>
+  <p>The row goes in <code>components/DisplayRows.jsx</code> after Text size. Leave <code>layout</code> out of <code>lib/device-prefs-sync.js</code>, so it stays on the device where it was switched on.</p>
+  <div class="code"><button class="btnx copy" type="button">Copy</button><pre><code>&lt;Row icon="layout" iconTint="var(--indigo)"
+  title={&lt;&gt;{t('Desktop layout')} &lt;span className="badge beta"&gt;{t('Beta')}&lt;/span&gt;&lt;/&gt;}
+  subtitle={d.layout !== 'desktop' ? t('Sidebar and side-by-side pages on wide screens. Only for desktop, folding phones and tablets: a phone screen keeps its usual layout.')
+    : isPhoneScreen() ? t('Not in use on a phone screen. A folding phone switches when you open it.')
+    : wide ? t('In use on this screen.') : t('Not in use here: this window is too narrow.')}&gt;
+  &lt;Switch checked={d.layout === 'desktop'} onChange={on =&gt; set({ layout: on ? 'desktop' : 'phone' })} /&gt;
+&lt;/Row&gt;</code></pre></div>
+
+  <h3>2. CSS, gated by the class and the breakpoints</h3>
+  <p>A new <code>desktop.css</code>, imported after <code>index.css</code>. Every rule starts with <code>html.desktop-layout</code>, and the existing 640, 900 and 1000px rules stay as they are for everyone who leaves the setting off.</p>
+  <div class="code"><button class="btnx copy" type="button">Copy</button><pre><code>/* desktop.css: Settings → Look &amp; Home → Desktop layout (Beta).
+   Bootstrap breakpoints md 768, lg 992, xl 1200, xxl 1400 (lib/display-prefs.js BP).
+   Nothing here applies unless &lt;html&gt; has .desktop-layout, which applyDisplay
+   sets only when the setting is on and the screen isn't a phone's (isPhoneScreen). */
+#sidenav{display:none}
+
+@media (min-width:768px) and (min-height:540px){            /* md: icon rail */
+  html.desktop-layout #tabbar{display:none}
+  html.desktop-layout #sidenav{display:flex}
+  html.desktop-layout #shell{display:grid;grid-template-columns:var(--nav-w,76px) minmax(0,1fr)}
+  html.desktop-layout #app{max-width:none;margin:0;padding:1.5rem 1.5rem 2.5rem;container:page/inline-size}
+  html.desktop-layout .dk-det{position:fixed;inset:0 0 0 auto;width:min(36rem,64vw)}  /* details slide in */
+}
+@media (min-width:992px) and (min-height:540px){            /* lg: list and details side by side */
+  html.desktop-layout .dk-split{display:grid;gap:1.25rem;grid-template-columns:minmax(19rem,22rem) minmax(0,1fr)}
+  html.desktop-layout .dk-det{position:static;width:auto}
+  html.desktop-layout .sheet{left:auto;right:0;top:0;bottom:0;margin:0;width:min(34rem,40vw)}
+}
+@media (min-width:1200px) and (min-height:540px){           /* xl: full sidebar */
+  html.desktop-layout{--nav-w:15rem}
+}
+@media (min-width:1400px) and (min-height:540px){           /* xxl: three-pane workout, card grids */
+  html.desktop-layout .dk-session{grid-template-columns:20rem minmax(0,1fr) 24rem}
+  html.desktop-layout .dk-cards{grid-template-columns:repeat(auto-fill,minmax(29rem,1fr))}
+}
+@container page (min-width:2400px){                         /* a third column on very wide pages */
+  html.desktop-layout .dk-split.x3{grid-template-columns:22rem minmax(0,1fr) 26rem}
+}</code></pre></div>
+  <p class="small">Plain CSS can't read the numbers from JavaScript, so the five values are written out with a comment pointing at <code>BP</code>. A test keeps the two in step.</p>
+
+  <h3>3. One hook for the places JavaScript decides</h3>
+  <div class="code"><button class="btnx copy" type="button">Copy</button><pre><code>// lib/use-wide.js (sketch): true when the desktop layout is in use and the window is this tier or wider.
+export function useWide(min = 'md') {
+  const on = useDisplay(d =&gt; desktopActive(d))   // re-read by watchScreen on fold, turn and resize
+  const q = `(min-width: ${BP[min]}px) and (min-height: ${WIDE_MIN_HEIGHT}px)`
+  const [m, setM] = useState(() =&gt; matchMedia(q).matches)
+  useEffect(() =&gt; { const mq = matchMedia(q); const f = () =&gt; setM(mq.matches); mq.addEventListener('change', f); return () =&gt; mq.removeEventListener('change', f) }, [q])
+  return on &amp;&amp; m
+}</code></pre></div>
+  <p>It decides things like opening a History item in the side pane rather than as a sheet. Because it listens to the window and watchScreen re-checks the screen, a folding phone switches layout the moment it's opened, and back when it's closed.</p>
+
+  <h3>4. The apps</h3>
+  <ul class="small" style="max-width:70ch">
+    <li><b>iOS and iPadOS:</b> the app already targets iPhone and iPad (<code>TARGETED_DEVICE_FAMILY = "1,2"</code>) and allows every iPad orientation, so the setting works on iPad with no native change. On iPhone it stays in the phone layout, as the description says.</li>
+    <li><b>Android:</b> the main activity already handles <code>screenSize</code>, <code>smallestScreenSize</code> and <code>screenLayout</code> changes, so unfolding a phone resizes the page without restarting it, and the layout follows.</li>
+    <li><b>Safe areas:</b> the sidebar adds <code>env(safe-area-inset-left)</code> to its padding for an iPad or a folding phone held sideways.</li>
+  </ul>
+
+  <h3>Suggested order</h3>
+  <div class="steps">
+    <div class="st"><span><b>Setting and shell.</b> The row, the class, <code>desktop.css</code> with the rail, sidebar and drawers, and DesktopNav. Every screen benefits, and it's one reviewable change.</span></div>
+    <div class="st"><span><b>Lists and details.</b> Plan, History, Exercises, Programmes and Settings on <code>.dk-split</code>, building on the trainer dashboard's <code>.tr-dash.wide</code>.</span></div>
+    <div class="st"><span><b>The workout and the circuit timer.</b> The three-pane session and the wide circuit player.</span></div>
+    <div class="st"><span><b>The rest.</b> Home, Stats, Tools, Body and Coach grids, then Admin and Trainer.</span></div>
+  </div>
+
+  <h3>Tests</h3>
+  <p>The CSS can be checked the way <code>views/FocusView.layout.test.js</code> reads FocusView.css: every selector in <code>desktop.css</code> starts with <code>html.desktop-layout</code> (or is the hidden <code>#sidenav</code>), every media query includes <code>min-height:540px</code>, and the widths match <code>BP</code>. <code>readDisplay()</code> returns <code>layout: 'phone'</code> when nothing is saved. DesktopNav can reuse the cases in <code>TabBar.navigation.test.jsx</code> for which item lights up on each route.</p>
+</section>
+</div>
+
+<footer><div class="wrap">Mockup data is the demo build's sample profile: the push, pull and legs plan, 33 workouts, 313,743 kg lifted and a 13-week streak. Trainer and Admin members are made-up examples. Set weights in the mockups are illustrative. Exercise pictures and clips are grey boxes in the mockups and blurred or covered in the screenshots, because the exercise media license doesn't allow copying them out of openGym. The Bluetooth heart rate card in Integrations comes from a separate proposal. Grounded in openGym's main branch at commit 1160bc00. Folding phone sizes are approximate.</div></footer>
+<script>
+{
+const $=s=>document.querySelector(s);
+const P='<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
+const I={
+home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+plan:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+play:'<path d="M8 5v14l11-7z" fill="currentColor"/>',
+stats:'<path d="M5 20V11M12 20V4M19 20v-7"/>',
+ex:'<path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/>',
+hist:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+mus:'<circle cx="12" cy="4.6" r="2.4"/><path d="M4 10.5h16M12 8v6.5M7.5 21.5l4.5-7 4.5 7"/>',
+coach:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"/>',
+gear:'<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v2.6M12 18.9v2.6M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M2.5 12h2.6M18.9 12h2.6M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/>',
+ok:'<path d="M5 12.5l4.5 4.5L19 7"/>',
+leg:'<path d="M10 3v8l-2 10M14 3v8l2 10M10 11h4"/>',
+pull:'<path d="M4 4h16M8 4v4a4 4 0 0 0 8 0V4M12 12v9"/>',
+push:'<path d="M3 12h18M6 8v8M18 8v8"/>',
+free:'<circle cx="12" cy="5" r="2"/><path d="M6 10l6-2 6 2M12 8v6l-3 7M12 14l3 7"/>',
+pause:'<path d="M9 5v14M15 5v14"/>',
+plus:'<path d="M12 5v14M5 12h14"/>',
+dots:'<circle cx="5" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="19" cy="12" r="1.3" fill="currentColor"/>',
+x:'<path d="M6 6l12 12M18 6 6 18"/>',
+srch:'<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/>',
+pal:'<path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.6-1 1.1-1.9-.6-1 .1-2.1 1.2-2.1H17a4 4 0 0 0 4-4c0-5.5-4-10-9-10z"/><circle cx="7.5" cy="11" r="1.1" fill="currentColor"/><circle cx="11" cy="7.5" r="1.1" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.1" fill="currentColor"/>',
+bell:'<path d="M6 9a6 6 0 0 1 12 0c0 6 2 7.5 2 7.5H4S6 15 6 9zM10 20a2 2 0 0 0 4 0"/>',
+vol:'<path d="M4 9.5h4L13 5v14l-5-4.5H4zM16.5 9a4.5 4.5 0 0 1 0 6"/>',
+globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18"/>',
+box:'<path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/>',
+grid:'<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>',
+plug:'<path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/>',
+folder:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
+heart:'<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.6 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/>',
+bt:'<path d="M7 7l10 10-5 4V3l5 4L7 17"/>',
+key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l2 2"/>',
+user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.2-6.5 8-6.5s7 2 8 6.5"/>',
+users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.8 3.4-5.5 6.5-5.5s5.7 1.7 6.5 5.5M16 4.8a3.5 3.5 0 0 1 0 6.5M18 14.8c2 .6 3.2 2.3 3.6 5.2"/>',
+book:'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6"/>',
+ruler:'<rect x="3" y="8" width="18" height="8" rx="1.5"/><path d="M7 8v3M11 8v4M15 8v3"/>',
+calc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.5M12 12h.5M16 12h.5M8 16h.5M12 16h.5M16 16h.5"/>',
+card:'<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h4"/>',
+shield:'<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/>',
+timer:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/>',
+spark:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>',
+moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
+drag:'<path d="M9 6h.5M14.5 6h.5M9 12h.5M14.5 12h.5M9 18h.5M14.5 18h.5" stroke-width="2.6"/>',
+down:'<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',
+up:'<path d="M12 15V4M7 9l5-5 5 5M5 20h14"/>',
+trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
+note:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/>',
+flame:'<path d="M12 21c-4 0-6.5-2.7-6.5-6.3 0-4 3.5-6 3.5-10 2.5 1.5 4 3.5 4 6 1-1 1.5-2.2 1.5-3.5 2 1.7 4 4.4 4 7.5 0 3.6-2.5 6.3-6.5 6.3z"/>',
+snow:'<path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/>',
+layout:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/>',
+link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+swap:'<path d="M4 8h14l-3-3M20 16H6l3 3"/>'
+};
+const ic=k=>P+(I[k]||I.info)+'</svg>';
+const ph=()=>'<div class="ph">'+ic('ex')+'</div>';
+const DARK=['#a3e635','#ffd60a','#64d2ff'];
+const ico=(k,c)=>'<span class="ico'+(DARK.includes(c)?' dk':'')+'" style="background:'+c+'">'+ic(k)+'</span>';
+
+/* ---------- sizes: tablets and folding phones, then monitors ---------- */
+const SIZES=[
+ {id:'fold',lbl:'Fold, open',scr:'Folding phone, open',w:882,h:1104,dev:'Galaxy Z Fold class, about 882 × 1104, varies by model'},
+ {id:'duo',lbl:'iPhone Duo open',scr:'iPhone Duo, opened and held sideways',w:890,h:626,dev:'estimated from Apple’s 2670 × 1878 pixels at 3×'},
+ {id:'ipad11p',lbl:'iPad 11″ upright',scr:'iPad Air 11-inch, upright',w:820,h:1180,dev:'820 × 1180 in the app'},
+ {id:'ipad13p',lbl:'iPad 13″ upright',scr:'iPad Pro 13-inch, upright',w:1032,h:1376,dev:'1032 × 1376 in the app'},
+ {id:'ipad11l',lbl:'iPad 11″ sideways',scr:'iPad Air 11-inch, sideways',w:1180,h:820,dev:'1180 × 820 in the app'},
+ {id:'ipad13l',lbl:'iPad 13″ sideways',scr:'iPad Pro 13-inch, sideways',w:1376,h:1032,dev:'1376 × 1032 in the app'},
+ {id:'1080',lbl:'1080p',scr:'1920 × 1080 screen at 100%',w:1920,h:945,dev:'or 4K 16:9 at 200%'},
+ {id:'1200',lbl:'1200p',scr:'1920 × 1200 screen at 100%',w:1920,h:1065,dev:'or 4K 16:10 at 200%'},
+ {id:'4k150',lbl:'4K at 150%',scr:'3840 × 2160 screen at 150%',w:2560,h:1305,dev:'the Windows default on most 4K monitors'},
+ {id:'4k10150',lbl:'4K 16:10 at 150%',scr:'3840 × 2400 screen at 150%',w:2560,h:1465,dev:''},
+ {id:'4k100',lbl:'4K at 100%',scr:'3840 × 2160 screen at 100%',w:3840,h:2025,dev:'large monitors, 32 inches and up'},
+ {id:'4k10100',lbl:'4K 16:10 at 100%',scr:'3840 × 2400 screen at 100%',w:3840,h:2265,dev:''}
+];
+const tierOf=w=>w<768?'sm':w<992?'md':w<1200?'lg':w<1400?'xl':'xxl';
+const TIERTXT={sm:'phone layout, as today',md:'icon rail, one column, details slide in from the right',lg:'icon rail, list and details side by side',xl:'full sidebar, list and details side by side',xxl:'full sidebar and up to three panes'};
+const tierLine=w=>{const t=tierOf(w);let s=TIERTXT[t];if(w>=2400)s+=', plus a third column';if(w>=3000)s+=', interface at 125%';return s};
+const pill=w=>'<span class="tier-pill'+(tierOf(w)==='sm'?' sm':'')+'">'+tierOf(w)+'</span>';
+
+/* ---------- sidebar ---------- */
+function side(on){
+ const n=(k,l)=>'<div class="nv'+(on===k?' on':'')+'">'+ic(k)+'<span>'+l+'</span></div>';
+ return '<aside class="side"><div class="logo"><i></i><span>openGym</span></div>'+
+ '<div class="go">'+ic('play')+'<span>'+(on==='work'?'Resume':'Start workout')+'</span></div>'+
+ n('home','Home')+n('plan','Plan')+n('stats','Stats')+n('ex','Exercises')+
+ '<div class="sep"></div><div class="scap">More</div>'+n('hist','History')+n('mus','Muscles')+n('coach','Coach')+
+ '<div class="end">'+n('gear','Settings')+'<div class="who"><i></i><span>Demo</span></div></div></aside>';
+}
+
+/* ---------- data ---------- */
+const LEG=[['Barbell Full Squat','Quads','4 × 8','87.5 kg'],['Barbell Romanian Deadlift','Hamstrings','3 × 10','75 kg'],['Sled 45° Leg Press','Quads','3 × 12','155 kg'],['Lever Leg Extension','Quads','3 × 12','57.5 kg'],['Lever Lying Leg Curl','Hamstrings','3 × 12','52.5 kg'],['Lever Standing Calf Raise','Calves','4 × 15','77.5 kg']];
+const PULL=[['Cable Lat Pulldown','Lats','4 × 10','65 kg','+2.5 kg'],['Barbell Bent Over Row','Upper back','4 × 8','62.5 kg','+2.5 kg'],['Cable Rope Seated Row','Upper back','3 × 10','57.5 kg','+2.5 kg'],['Barbell Curl','Biceps','3 × 10','36 kg','+1 kg'],['Dumbbell Hammer Curl','Biceps','3 × 12','16 kg','+1 kg']];
+const HIST=[['This week',[['free','Freestyle','Fri 11 Dec · 1 min · 1 set · 0 kg',0],['pull','Pull Day','Wed 9 Dec · 1h 1m · 17 sets · 7,520 kg',1],['push','Push Day','Mon 7 Dec · 52 min · 19 sets · 6,197.5 kg',2]]],
+['Week of 30 November',[['leg','Leg Day','Fri 4 Dec · 1h 9m · 20 sets · 18,557.5 kg',4],['pull','Pull Day','Wed 2 Dec · 51 min · 17 sets · 7,545 kg',0]]],
+['Week of 23 November',[['leg','Leg Day','Fri 27 Nov · 57 min · 20 sets · 18,420 kg',3],['pull','Pull Day','Wed 25 Nov · 46 min · 17 sets · 7,535 kg',4],['push','Push Day','Mon 23 Nov · 1h 8m · 19 sets · 6,147.5 kg',3]]],
+['Week of 16 November',[['leg','Leg Day','Fri 20 Nov · 58 min · 20 sets · 18,155 kg',4],['pull','Pull Day','Wed 18 Nov · 1h 1m · 17 sets · 7,148.8 kg',1],['push','Push Day','Mon 16 Nov · 1h 8m · 19 sets · 5,795 kg',2]]],
+['Week of 9 November',[['leg','Leg Day','Fri 13 Nov · 1h 8m · 20 sets · 17,502.5 kg',3],['pull','Pull Day','Wed 11 Nov · 54 min · 17 sets · 7,228.8 kg',4],['push','Push Day','Mon 9 Nov · 56 min · 19 sets · 5,871.3 kg',3]]]];
+const ri=(k,t,m,pr,on)=>'<div class="ri'+(on?' on':'')+'"><div class="tile">'+ic(k)+'</div><div><div class="t">'+t+'</div><div class="m">'+m+'</div></div>'+(pr?'<span class="pr">'+pr+' PR</span>':'')+'</div>';
+function line(vals,h,col,goal){
+ const mn=Math.min(...vals,goal??Infinity)-0.5,mx=Math.max(...vals)+0.5;
+ const y=v=>(h-(v-mn)/(mx-mn)*h).toFixed(2);
+ const pts=vals.map((v,i)=>(i/(vals.length-1)*100).toFixed(2)+','+y(v)).join(' ');
+ const g=goal!=null?'<line x1="0" x2="100" y1="'+y(goal)+'" y2="'+y(goal)+'" stroke="#8e8e93" stroke-dasharray="2 2" vector-effect="non-scaling-stroke"/>':'';
+ return '<svg class="ch" viewBox="0 0 100 '+h+'" preserveAspectRatio="none" style="height:'+(h/10)+'em" aria-hidden="true">'+g+'<polyline points="'+pts+'" fill="none" stroke="'+col+'" stroke-width="2.2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>';
+}
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+const BW=Array.from({length:36},(_,i)=>82.4-(4.1*i/35)+(rnd()-.5)*0.6);BW[35]=78.7;
+const BENCH=Array.from({length:12},(_,i)=>74+i*1.6+(rnd()-.5)*1.2);
+const RIR=[2.5,2.2,1.9,1.6,1.4,4.5,2.6,2.3,2.1,1.8,1.6,1.3];
+const VOL=[24,25,26,26,27,15,27,28,28,29,30,24];
+const WAIST=[87.6,87.2,86.9,86.3,85.8,85.4,84.9,84.1,83.6,82.8];
+const HM=Array.from({length:53*7},(_,i)=>{const w=Math.floor(i/7),d=i%7;return w>=40&&w<52&&(d===0||d===2||d===4)?(rnd()>.15?'a':'b'):''});
+const bodySvg=(kind)=>{
+ const L=kind==='legs'?'#a3e635':'#3a3a3c',T=kind==='pull'?'#a3e635':'#3a3a3c',A=kind==='pull'?'#a3e635':'#3a3a3c',H=kind==='lats'?'#a3e635':'#3a3a3c';
+ const fig=(x,back)=>'<g transform="translate('+x+',0)"><circle cx="20" cy="7" r="5" fill="#3a3a3c"/><rect x="11" y="14" width="18" height="26" rx="5" fill="'+(back?T:'#3a3a3c')+'"/>'+(back&&kind==='lats'?'<path d="M12 17l8 13 8-13v10l-8 9-8-9z" fill="'+H+'"/>':'')+'<rect x="4" y="15" width="6" height="22" rx="3" fill="'+A+'"/><rect x="30" y="15" width="6" height="22" rx="3" fill="'+A+'"/><rect x="12" y="41" width="7.5" height="24" rx="3.5" fill="'+L+'"/><rect x="20.5" y="41" width="7.5" height="24" rx="3.5" fill="'+L+'"/><rect x="12.5" y="66" width="6.5" height="16" rx="3" fill="'+L+'" opacity=".75"/><rect x="21" y="66" width="6.5" height="16" rx="3" fill="'+L+'" opacity=".75"/></g>';
+ return '<svg viewBox="0 0 92 84" aria-hidden="true">'+fig(2,false)+fig(50,true)+'</svg>';
+};
+const exRow=e=>'<div class="ex">'+ph()+'<div><div>'+e[0]+'</div><div class="m">'+e[1]+'</div></div><div class="m">'+e[2]+'</div><div class="w">last '+e[3]+'</div></div>';
+
+/* ---------- settings ---------- */
+const SET=[
+ ['Training',[['workout','play','#a3e635','Workout','1:30 rest · Cards'],['alerts','vol','#ff375f','Timer alerts','Sound · Vibrate'],['plan','plan','#ff9f0a','Plan & schedule','Fixed Week · Mon']]],
+ ['Set once',[['units','ruler','#40c8e0','Units & language','kg · English'],['equipment','box','#5e5ce6','Equipment','Everything'],['look','pal','#bf5af2','Look & Home','Dark · openGym green'],['modules','grid','#0a84ff','Modules','Everything']]],
+ ['Connections',[['integrations','plug','#5e5ce6','Integrations','']]],
+ ['',[['data','folder','#0a84ff','Data & backup',''],['about','info','#8e8e93','About & updates','v1.4.7']]]
+];
+function setNav(on,q){
+ return '<div class="sl"><div class="srch'+(q?' on':'')+'">'+ic('srch')+(q||'Search…')+'</div>'+
+ '<div class="acct"><i></i><div><b>Demo</b><small>Example data, only in this browser.</small></div></div>'+
+ SET.map(g=>(g[0]?'<div class="gh">'+g[0]+'</div>':'<div class="gh"></div>')+g[1].map(s=>'<div class="si'+(s[0]===on?' on':'')+'">'+ico(s[1],s[2])+'<span>'+s[3]+'</span>'+(s[4]?'<small>'+s[4]+'</small>':'')+'</div>').join('')).join('')+'</div>';
+}
+/* a row: [icon, colour, title, subtitle, control] where control is '>value', 'on', 'off', 'seg:A|B|C:index', 'sw' (swatches) or a string */
+function lr(r,extra){
+ const [k,c,t,s,ct,cls]=r;let ctl='';
+ if(ct==='on'||ct==='off')ctl='<span class="sw'+(ct==='on'?' on':'')+'"></span>';
+ else if(ct&&ct.startsWith('>'))ctl=(ct.length>1?'<span class="val">'+ct.slice(1)+'</span>':'')+'<span class="chev">›</span>';
+ else if(ct&&ct.startsWith('seg:')){const [,o,ix]=ct.split(':');ctl='<span class="sgm">'+o.split('|').map((x,i)=>'<span'+(i==+ix?' class="on"':'')+'>'+x+'</span>').join('')+'</span>'}
+ else if(ct)ctl='<span class="val">'+ct+'</span>';
+ return '<div class="lr'+(cls?' '+cls:'')+'">'+(k?ico(k,c):'')+'<div class="tx">'+t+(s?'<small>'+s+'</small>':'')+(extra||'')+'</div>'+ctl+'</div>';
+}
+const grp=(h,rows,foot)=>(h?'<div class="grp">'+h+'</div>':'<div style="height:.9em"></div>')+'<div class="lst">'+rows.map(r=>typeof r==='string'?r:lr(r)).join('')+'</div>'+(foot?'<div class="foot">'+foot+'</div>':'');
+const SWATCH='<div class="sws">'+['#a3e635','#30d158','#0a84ff','#ff9f0a','#bf5af2','#ff375f','#ff453a','#40c8e0','#ffd60a'].map((c,i)=>'<i'+(i?'':' class="on"')+' style="background:'+c+'"></i>').join('')+'</div>';
+/* the new row; state: on | off | narrow */
+function dlRow(state,hl){
+ const sub=state==='off'?'Sidebar and side-by-side pages on wide screens. Only for desktop, folding phones and tablets: a phone screen keeps its usual layout.':state==='narrow'?'Not in use on a phone screen. A folding phone switches when you open it.':'In use on this screen. Only for desktop, folding phones and tablets.';
+ return lr(['layout','#5e5ce6','Desktop layout<span class="beta">Beta</span>',sub,state==='off'?'off':'on',hl?'hl':'']);
+}
+const PAGES={
+ workout:{t:'Workout',b:()=>grp('Warm-ups',[['spark','#ff9f0a','Automatic warm-ups','','>Off']],'Built from your work weight and rounded to this gym’s plates and dumbbells. An exercise can pick its own in its settings.')+
+  grp('Rest',[['timer','#ff9f0a','Rest timer','','>1:30'],['timer','#ffd60a','Rest between warm-ups','The last warm-up still gets the full rest before your first work set.','>Like the work sets'],['timer','#40c8e0','Rest before the next exercise','After the last set of an exercise, while you walk to the next machine.','>Like the work sets'],['timer','#ff9f0a','Rest-pause rest','','>15s']],'Each exercise can have its own rest too. Set it in the exercise settings of a routine.')+
+  grp('Logging',[['stats','#bf5af2','Effort per set','','seg:Off|RIR|RPE:1'],['spark','#ff9f0a','Rate warm-ups too','Off keeps RIR or RPE for the sets that count.','on'],['hist','#0a84ff','Shown under each exercise','','>Last time'],['up','#a3e635','Compare sets with last time','A small ↑, = or ↓ on each set you finish, in the workout and in History.','on'],['spark','#ffd60a','Record trophies','A trophy and a buzz the moment a set beats a record, and the same mark in History.','on'],['bell','#ff9f0a','Cheer on a record','Two happy notes after the tick, when sounds are on.','on']])+
+  grp('',[['gear','#8e8e93','Fine-tuning','','>']])},
+ alerts:{t:'Timer alerts',b:()=>grp('When a rest ends',[['vol','#ff375f','Play a sound','','on'],['vol','#ff375f','Sound','','>Chime (louder)']])+grp('',[['bell','#5e5ce6','Vibrate','','on'],['spark','#ffd60a','Flash the screen','','off']])+grp('',[['coach','#40c8e0','Spoken cues','Says your next set, “10 seconds” and “Rest is over”, and counts holds down.','off']],'Only while the app is on screen. Music turns down for a moment, it never stops.')},
+ plan:{t:'Plan & schedule',b:()=>grp('',[['swap','#ff9f0a','How you train','','seg:Fixed Week|Rotation:0'],['plan','#ff9f0a','Week starts on','','seg:Monday|Sunday|Saturday:0']])+grp('',[['stats','#40c8e0','Weekly sets per muscle','The range each muscle aims for','>'],['note','#a3e635','Load starter plan','','>']])},
+ units:{t:'Units & language',b:()=>grp('',[['globe','#0a84ff','Language','','>English']])+grp('',[['ruler','#40c8e0','Weight unit','','seg:kg|lb:0'],['ruler','#40c8e0','Weight decimals','How precisely weights are shown.','seg:0.5|0.25:0'],['up','#40c8e0','Weight step','','>Automatic'],['free','#40c8e0','Speed unit','','seg:km/h|mph:0'],['stats','#40c8e0','1RM formula','','>Epley'],['spark','#40c8e0','Count warm-ups in volume','Handy when you compare with another app. Records ignore warm-ups either way.','off'],['ruler','#40c8e0','Count body weight in bodyweight lifts','Pull-ups, dips and push-ups add your nearest weigh-in to their volume. Records stay as logged.','off'],['user','#40c8e0','About you','For your strength levels','>'],['ruler','#40c8e0','Daily weigh-in value','','>Morning (first)']],'Switching the unit offers to convert every stored weight.')},
+ equipment:{t:'Equipment',b:()=>grp('Equipment',[['box','#ff9f0a','Plates','Standard set. Tap to count the pairs you own.','>'],['ex','#40c8e0','Dumbbells','Any weight. Tap to list the ones you own.','>'],['push','#0a84ff','Your bars','Standard bars. Tap if yours are lighter.','>'],['link','#ff375f','Resistance bands','None yet. Add yours to log a set by its colour.','>'],['layout','#bf5af2','Bench','','>Adjustable'],['plus','#a3e635','Add equipment profile','','>']],'Filters the exercise library and picker, and flags routine exercises that need something you don’t have in the active profile.')},
+ look:{t:'Look & Home',b:o=>grp('',[['moon','#5e5ce6','Theme','','seg:Dark|Light|System:0'],lr(['pal','#bf5af2','Accent color','','openGym green'],SWATCH),['spark','#ff9f0a','Icons','The flame, the medals and friends.','seg:openGym|Emoji:0'],['flame','#ff9f0a','Streak flame','','>'],['snow','#40c8e0','Streak freeze','','>'],['snow','#40c8e0','Streak freezes','','>Generous'],['moon','#5e5ce6','Sick and travel weeks','A day note saying sick, travelling or injured keeps the streak going, this many weeks a year.','seg:Off|2|4|6:2'],['spark','#40c8e0','Recovery counts for the streak','A week with only a sauna or an ice bath keeps the streak going.','off'],['free','#0a84ff','Sport counts for the streak','A week with only a run or a padel match keeps the streak going.','off'],['spark','#40c8e0','Motion','Less: no sliding, bouncing or snow. Things just appear.','seg:Default|Less:0'],['note','#0a84ff','Text size','','>Default'],dlRow((o&&o.dl)||'on',true),['mus','#40c8e0','Body diagram','','seg:Male|Female:0'],['mus','#40c8e0','Exercise drawings','Where an exercise is drawn on both figures. Your workouts stay exactly as they are.','seg:Male|Female:0'],['spark','#ff9f0a','Seasonal themes','','>Christmas'],['home','#a3e635','On Home','','>']])},
+ modules:{t:'Modules',b:()=>'<div class="foot" style="margin-top:.2em">Switch off what you don’t use. Nothing gets deleted: switch it back on and it’s all still there.</div>'+grp('',[['grid','#0a84ff','Start from','','>Everything']])+
+  grp('Training',[['stats','#bf5af2','Effort','Rate each set in RIR or RPE, and see in Stats how hard you really push.','on'],['box','#ff9f0a','Plates and warm-ups','The plates to load under every set, and warm-ups that build themselves.','on'],['spark','#ffd60a','Strength levels','Beginner to Elite for your main lifts, measured against your body weight.','on'],['play','#40c8e0','Form videos','Film a set and watch it back right under the row.','on'],['timer','#8e8e93','Watch','Log sets from your wrist on an Apple Watch, Wear OS, Garmin or Zepp watch.','on'],['card','#0a84ff','Gym check-in','Your membership codes on Home, and NFC stickers that start a workout.','on']])+
+  grp('Body and health',[['ruler','#40c8e0','Body','Weigh-ins, measurements, progress photos and your weight goal.','on'],['heart','#ff453a','Health','Apple Health or Health Connect, heart rate and recovery tips.','on']])+
+  grp('Extras',[['flame','#ff9f0a','Motivation','Streaks, challenges, badges, recaps and your year in openGym.','on'],['spark','#a3e635','AI Coach','Reviews your training and suggests changes. You still say yes or no.','on']])},
+ integrations:{t:'Integrations',b:o=>'<div class="foot" style="margin-top:.2em">Only what you switch on talks to anything. The rest stays out of your way.</div>'+
+  grp('Health & devices',[['heart','#ff375f','Apple Health','Not available on this device',''],['heart','#30d158','Health Connect','Not available on this device',''],
+   lr(['bt','#0a84ff','Bluetooth heart rate monitor<span class="beta newb">New</span>','A chest strap or armband. Live heart rate during a workout, saved with it.','>Not paired',o&&o.hrm?'hl':'']),
+   lr(['link','#8e8e93','Works with','','',''],'<div class="chips" style="margin-top:.45em"><span>Garmin</span><span>COROS</span><span>Polar</span><span>Fitbit</span><span>Samsung Health</span><span>Oura</span><span>Withings</span><span>Renpho</span></div>')],'No extra connection needed: they write to Apple Health or Health Connect.')+
+  grp('Training apps',[['up','#ff9f0a','Strava','','Needs your server'],['down','#0a84ff','Import a file','','>'],['note','#30d158','Spreadsheet (CSV)','','>']])+
+  grp('Backups & calendar',[['plan','#ff375f','Calendar feed','','>']])+
+  grp('Automation',[['link','#5e5ce6','Webhooks','','>']])+
+  grp('AI & API',[['spark','#a3e635','AI Coach','','Connected'],['plug','#8e8e93','MCP server','','>'],['key','#ffd60a','API tokens','','>']])},
+ data:{t:'Data & backup',b:()=>grp('Back up',[['up','#0a84ff','Export backup (JSON)','','>'],['note','#a3e635','Performance report (PDF)','Charts, totals and every workout of the last days or weeks.','>'],['up','#a3e635','Export as spreadsheet (CSV)','Workouts, body weight and measurements','>']])+
+  grp('Bring data in',[['down','#40c8e0','Import backup','','>'],['down','#40c8e0','Import from another app','Strong, Hevy, FitNotes, Liftosaur, Fitbod, StrongLifts, JEFIT and more, or body weight from Apple Health','>'],['key','#40c8e0','Import from Hevy','Pull your history with a Hevy Pro API key','>']])+
+  grp('',[['trash','#ff9f0a','Delete workouts only','Routines, settings and body data stay.','>'],['trash','#ff453a','Reset everything','','','red']])},
+ about:{t:'About & updates',b:()=>grp('',[['info','#8e8e93','Version','','v1.4.7'],['down','#a3e635','Get the Android app','Download the APK from opengym.ch','>']],'The web app updates together with your server. The Android app installs its own updates from here.')+
+  grp('',[['spark','#ff9f0a','What’s new in this version','','>']])+grp('',[['note','#ff453a','Report a problem','','>']],'Opens the bug form on GitHub with your app version and device filled in. The app sends nothing itself.')+
+  grp('Tutorials',[['spark','#ffd60a','Show the tour again','A one-minute walk around the app','>'],['plan','#ffd60a','Build your first plan','Name a routine, add exercises, give it a day','>'],['plus','#ffd60a','Create your own exercise','Name, muscles, equipment and a photo','>'],['note','#ffd60a','Edit your data','Workouts, weigh-ins and what can be fixed','>'],['folder','#ffd60a','Export & import','Backups, spreadsheets, other apps and sync','>']])+
+  grp('Support openGym',[['heart','#ff375f','Buy me a coffee','','>'],['heart','#0a84ff','Ko-fi','','>']])},
+ tokens:{t:'API tokens',crumb:'‹ Integrations',b:()=>'<div class="foot" style="margin-top:.2em">For an assistant or a script that reads and logs your training. Make one for each program, so you can revoke them one by one.</div>'+
+  grp('',[['key','#ffd60a','Claude on my laptop','Made 2 Dec · last used today · ends after a year','>'],['key','#ffd60a','Home Assistant','Made 14 Nov · last used 3 days ago · ends after 90 days','>']])+
+  grp('',[['plus','#a3e635','New token','','>'],['plug','#8e8e93','MCP address','How to connect an assistant','>']])+grp('',[['trash','#ff453a','Revoke all tokens','','','red']],'Every program using one stops getting in right away.')}
+};
+const page=(k,o)=>{const p=PAGES[k];return '<div class="sp">'+(p.crumb?'<div class="crumb">'+p.crumb+'</div>':'')+'<h2>'+p.t+'</h2>'+p.b(o)+'</div>'};
+const setScreen=(k,o)=>side('gear')+'<main class="main"><div class="st2">'+setNav(k)+page(k,o)+'</div></main>';
+
+/* ---------- screens ---------- */
+const S={};
+S.home=()=>side('home')+'<main class="main">'+
+ '<div class="hd"><div><div class="sub">Tuesday 15 December</div><h1>Today</h1></div><div class="acts"><span class="b">Customize</span></div></div>'+
+ '<div class="home"><div class="ca">'+
+  '<div class="cd hero"><div class="htop"><div><div class="cap">Today · 3 of 3 left this week</div><div class="h2">Rest day</div><div class="sub">Next session: Wednesday, Pull Day · 5 exercises · 17 sets</div></div><div class="acts hacts"><span class="b ac">'+ic('play')+'Start anyway</span><span class="b gh">'+ic('swap')+'Choose a different workout</span></div></div>'+
+  '<div class="hbody"><div><div class="cap" style="margin-bottom:.2em">Wednesday’s Pull Day</div>'+PULL.map(exRow).join('')+'</div><div class="bm">'+bodySvg('pull')+'<div class="cap">Back and biceps</div></div></div></div>'+
+  '<div class="cd"><div class="ct">This week <small>3 of 3 left</small></div><div class="wk">'+
+   [['Mo',14,1],['Tu',15,2],['We',16,1],['Th',17],['Fr',18,1],['Sa',19],['Su',20]].map(d=>'<div class="'+(d[2]===2?'today':'')+'"><div class="d">'+d[0]+'</div><div class="n">'+d[1]+'</div>'+(d[2]===1?'<div class="dot" style="background:#636366"></div>':'<div style="height:.35em"></div>')+'</div>').join('')+'</div></div>'+
+  '<div class="cd"><div class="ct">Recent workouts <span class="lk">History</span></div><div class="rl">'+
+   [['free','Freestyle','Fri 11 Dec · 1 min',0],['pull','Pull Day','Wed 9 Dec · 1h 1m · 7,520 kg',1],['push','Push Day','Mon 7 Dec · 52 min · 6,197.5 kg',2],['leg','Leg Day','Fri 4 Dec · 1h 9m · 18,557.5 kg',4]].map(r=>ri(...r)).join('')+'</div></div>'+
+ '</div><div class="cb">'+
+  '<div class="cd adv"><div class="cap">Advent calendar</div><div style="font-weight:700;font-size:1.05em;margin-top:.15em">Door 15 is waiting for you</div><div class="advb">'+Array.from({length:24},(_,i)=>'<i class="'+(i<14?'d':i===14?'t':'')+'"></i>').join('')+'</div></div>'+
+  '<div class="cd year"><div class="cap">Your year in openGym</div><div style="font-weight:700;font-size:1.1em;margin:.2em 0 .3em">Your 2026 in openGym is ready</div><div class="sub" style="margin-bottom:.8em">Workouts, records and one very honest personality test.</div><span class="b ac">'+ic('spark')+'Show me my year</span></div>'+
+  '<div class="cd"><div class="ct">Week streak <small>Best: 13</small></div><div class="big">13 weeks</div><div class="badges"><div>4</div><div>12</div><div class="no">26</div><div class="no">52</div><div class="no">104</div></div></div>'+
+ '</div><div class="cc">'+
+  '<div class="cd"><div class="ct">December 2026 challenges <small>0 of 3 done</small></div><div class="chal">'+
+   [['Train every week this month','2 / 5',40],['Lift 105 t this month','39.8 / 105 t',38],['Every muscle group at least once','5 / 6',83]].map(c=>'<div><div class="l">'+c[0]+'<span>'+c[1]+'</span></div><div class="pb"><i style="width:'+c[2]+'%"></i></div></div>').join('')+'</div></div>'+
+  '<div class="cd"><div class="ct">Body weight <small>Goal 77 kg</small></div><div class="big">78.7 kg</div><div class="sub" style="margin-bottom:.6em">Thu 10 Dec</div>'+line(BW,40,'#a3e635',77)+'</div>'+
+ '</div></div></main>';
+
+const startBody=()=>'<div class="hd"><div><div class="sub">Tuesday · rest day, but no one’s stopping you</div><h1>Start workout</h1></div></div>'+
+ '<div class="g2"><div class="col"><div class="rc">'+[['push','Push Day','6 exercises · 19 sets','Last: Mon 7 Dec'],['pull','Pull Day','5 exercises · 17 sets','Next on your plan: Wednesday',1],['leg','Leg Day','6 exercises · 20 sets','Last: Fri 4 Dec'],['free','Assault bike HIIT','1 exercise · circuit timer','']].map(r=>'<div class="cd'+(r[4]?' on':'')+'"><div class="row"><div class="tile">'+ic(r[0])+'</div><div><div class="t">'+r[1]+'</div><div class="sub">'+r[2]+'</div></div></div><div class="cap">'+r[3]+'&nbsp;</div><span class="b ac" style="align-self:flex-start">'+ic('play')+'Start</span></div>').join('')+'</div>'+
+ '<div class="lnk">'+ic('swap')+'Freestyle workout (pick as you go)</div></div>'+
+ '<div class="col md-hide"><div class="cd"><div class="ct">Pull Day <small>Wednesday</small></div>'+PULL.map(exRow).join('')+'</div></div></div>';
+S.start=()=>side('')+'<main class="main">'+startBody()+'</main>';
+
+S.plan=()=>side('plan')+'<main class="main">'+
+ '<div class="hd"><div><div class="sub">Push, pull, legs · 3 days a week</div><h1>Plan</h1></div><div class="acts"><span class="b">Programmes</span><span class="b">'+ic('plus')+'New routine</span></div></div>'+
+ '<div class="split x3"><div class="col">'+
+  '<div class="cd dl"><div class="ct">This week</div>'+[['Mon','push','Push Day'],['Tue'],['Wed','pull','Pull Day',1],['Thu'],['Fri','leg','Leg Day'],['Sat'],['Sun']].map(d=>'<div class="r'+(d[3]?' on':'')+'"><span class="d">'+d[0]+'</span>'+(d[1]?'<div class="tile">'+ic(d[1])+'</div><span>'+d[2]+'</span>':'<span class="rest">Rest</span>')+'</div>').join('')+'</div>'+
+  '<div class="cd dl"><div class="ct">Routines <span class="lk">Add</span></div>'+[['push','Push Day','6 exercises · 19 sets'],['pull','Pull Day','5 exercises · 17 sets',1],['leg','Leg Day','6 exercises · 20 sets'],['free','Assault bike HIIT','1 exercise']].map(r=>'<div class="r'+(r[3]?' on':'')+'"><div class="tile">'+ic(r[0])+'</div><div><div>'+r[1]+'</div><div class="cap">'+r[2]+'</div></div></div>').join('')+'</div>'+
+ '</div><div class="col det">'+
+  '<div class="cd"><div class="htop"><div class="row"><div class="tile" style="width:3em;height:3em">'+ic('pull')+'</div><div><div style="font-size:1.5em;font-weight:800">Pull Day</div><div class="sub">Wednesdays · 5 exercises · 17 sets · about 1 hour</div></div></div><div class="acts"><span class="b">Edit</span><span class="b ac">'+ic('play')+'Start</span></div></div>'+
+  '<div class="tbl"><div class="h"></div><div class="h">Exercise</div><div class="h">Muscle</div><div class="h">Sets</div><div class="h">Last time</div><div class="h lgx">Next</div>'+
+  PULL.map(e=>'<div>'+ph()+'</div><div>'+e[0]+'</div><div class="sub">'+e[1]+'</div><div>'+e[2]+'</div><div class="sub">'+e[3]+'</div><div class="up lgx">'+e[4]+'</div>').join('')+'</div></div>'+
+ '</div><div class="col c3">'+
+  '<div class="cd mus"><div class="ct">Sets per muscle this week <small>Plan</small></div>'+[['Quads',10],['Hamstrings',6],['Chest',10],['Back',11],['Shoulders',6],['Biceps',6],['Triceps',6],['Calves',4]].map(m=>'<div class="l"><span>'+m[0]+'</span><div class="pb g"><i style="width:'+m[1]*8+'%"></i></div><span>'+m[1]+'</span></div>').join('')+'</div>'+
+ '</div></div></main>';
+
+S.routine=()=>side('plan')+'<main class="main">'+
+ '<div class="hd"><div><div class="sub">Edit routine · Wednesdays</div><h1>Pull Day</h1></div><div class="acts"><span class="b">Cancel</span><span class="b ac">Save</span></div></div>'+
+ '<div class="split h27"><div class="col"><div class="cd q">'+PULL.map((e,i)=>'<div class="r'+(i===1?' now':'')+'"><span class="drg">'+ic('drag')+'</span>'+'<div class="ph" style="width:2.4em;height:2.4em">'+ic('ex')+'</div><div><div>'+e[0]+'</div><div class="m">'+e[2]+' · '+e[1]+'</div></div></div>').join('')+'<div class="r" style="color:var(--mc)">'+ic('plus')+'Add exercise</div></div></div>'+
+ '<div class="col det"><div class="cd"><div class="htop"><div class="row"><div class="ph" style="width:3.2em;height:3.2em">'+ic('ex')+'</div><div><div style="font-size:1.4em;font-weight:800">Barbell Bent Over Row</div><div class="sub">Upper back · last time 62.5 kg × 8</div></div></div><span class="b">'+ic('trash')+'Remove</span></div>'+
+  '<div class="sets"><div class="h">Set</div><div class="h">Type</div><div class="h">kg</div><div class="h">Reps</div><div class="h"></div>'+[1,2,3,4].map(n=>'<div>'+n+'</div><div class="dim">Work</div><div class="v">62.5</div><div class="v">8</div><div class="k">'+ic('x')+'</div>').join('')+'</div><div style="margin-top:.9em" class="lk">+ Add set</div></div>'+
+  grp('This exercise',[['timer','#ff9f0a','Rest','','>2:00'],['up','#a3e635','Progression','Add weight when every set hits its reps','>+2.5 kg'],['spark','#ff9f0a','Warm-ups','','>Like the routine'],['note','#0a84ff','Notes','','>']])+'</div></div></main>';
+
+S.prog=()=>side('plan')+'<main class="main">'+
+ '<div class="hd"><div><div class="sub">Your routines as a block of weeks, each week with its own %1RM or RPE.</div><h1>Programmes</h1></div><div class="acts"><span class="b ac">'+ic('plus')+'New programme</span></div></div>'+
+ '<div class="split h27"><div class="col"><div class="grp" style="margin-top:0">Your programmes</div><div class="cd"><div class="sub">No programmes yet. Make one from your plan, or grab a starter below.</div></div>'+
+ '<div class="grp">Starter programmes</div><div class="cd dl">'+[['Strength block, 4 weeks','3 days a week',1],['Upper / lower by effort, 6 weeks','4 days a week'],['Linear 5×5 style, 12 weeks','3 days a week']].map(r=>'<div class="r'+(r[2]?' on':'')+'"><div class="tile">'+ic('note')+'</div><div><div>'+r[0]+'</div><div class="cap">'+r[1]+'</div></div></div>').join('')+'</div><div class="foot">Each adds its own routines, so your plan stays as it is until you start it.</div></div>'+
+ '<div class="col det"><div class="cd"><div class="htop"><div><div style="font-size:1.5em;font-weight:800">Strength block, 4 weeks</div><div class="sub">4 weeks · 3 days a week</div></div><div class="acts"><span class="b ac">'+ic('play')+'Start programme</span></div></div><div class="sub" style="line-height:1.45">Three days on the 5×5 routines, a little heavier every week, then a light week to bounce back.</div>'+
+ '<div class="wkb"><div><b>Week 1</b>Base</div><div><b>Week 2</b>Again, a bit heavier</div><div><b>Week 3</b>Again, a bit heavier</div><div class="dl"><b>Week 4</b>Deload week</div></div></div>'+
+ '<div class="cd"><div class="ct">Routines it adds</div>'+['5×5 A','5×5 B'].map(x=>'<div class="kv"><span>'+x+'</span><span>3 exercises</span></div>').join('')+'<div class="foot" style="margin-left:0">Routine names are illustrative.</div></div></div></div></main>';
+
+S.work=()=>'<div class="app rail">'+side('work')+'<main class="main">'+
+ '<div class="wbar"><div><div class="sub">In progress</div><div style="font-size:1.6em;font-weight:800">Leg Day</div></div><div class="pbw"><div class="cap" style="margin-bottom:.3em">8 of 20 sets</div><div class="pb g"><i style="width:40%"></i></div></div><div class="tm">24:13</div><div class="acts"><span class="b">'+ic('dots')+'</span><span class="b ac">Finish</span></div></div>'+
+ '<div class="w3"><div class="cd q"><div class="ct">Exercises</div>'+
+  LEG.map((e,i)=>'<div class="r'+(i<1?' dn':i===1?' now':'')+'"><div class="s">'+(i<1?ic('ok'):'')+'</div><div><div>'+e[0]+'</div><div class="m">'+(i<1?'4 of 4 sets':i===1?'1 of 3 sets':e[2])+'</div></div></div>').join('')+
+  '<div class="r" style="color:var(--mc)">'+ic('plus')+'Add exercise</div></div>'+
+ '<div class="col"><div class="qchips">'+LEG.map((e,i)=>'<span class="'+(i<1?'d':i===1?'n':'')+'">'+(i+1)+'</span>').join('')+'</div><div class="cd"><div class="htop"><div class="row"><div class="ph" style="width:3.4em;height:3.4em">'+ic('ex')+'</div><div><div style="font-size:1.45em;font-weight:800">Barbell Romanian Deadlift</div><div class="sub">Hamstrings · 3 × 10 · rest 2:00</div></div></div><span class="b">Notes</span></div>'+
+  '<div class="sets"><div class="h">Set</div><div class="h">Previous</div><div class="h">kg</div><div class="h">Reps</div><div class="h"></div>'+
+  '<div class="dim">1</div><div class="dim">73.75 × 10</div><div class="v" style="background:rgba(163,230,53,.12)">75</div><div class="v" style="background:rgba(163,230,53,.12)">10</div><div class="k dn">'+ic('ok')+'</div>'+
+  '<div>2</div><div class="dim">73.75 × 10</div><div class="v on">75</div><div class="v">10</div><div class="k">'+ic('ok')+'</div>'+
+  '<div class="dim">3</div><div class="dim">73.75 × 9</div><div class="v dim">75</div><div class="v dim">10</div><div class="k">'+ic('ok')+'</div></div>'+
+  '<div style="margin-top:1em" class="lk">+ Add set</div></div>'+
+  '<div class="cd"><div class="cap">Up next</div><div class="row" style="margin-top:.5em"><div class="ph" style="width:2.6em;height:2.6em">'+ic('ex')+'</div><div><div style="font-weight:600">Sled 45° Leg Press</div><div class="sub">3 × 12 · last 155 kg</div></div></div></div></div>'+
+ '<div class="col"><div class="cd"><div class="ct">Rest <small>Romanian deadlift</small></div><div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="#2c2c2e" stroke-width="7"/><circle cx="50" cy="50" r="44" fill="none" stroke="#0a84ff" stroke-width="7" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="110" transform="rotate(-90 50 50)"/></svg><div><b>1:12</b><small>of 2:00</small></div></div><div class="tbtn"><span>−15 s</span><span>+15 s</span><span>Skip</span></div></div>'+
+  '<div class="cd md-hide"><div class="ph vid">'+ic('ex')+'<div>Exercise clip shows here</div></div></div>'+
+  '<div class="cd lg-hide"><div class="ct">This exercise <small>Est. 1RM</small></div>'+line(BENCH.map(v=>v+20),36,'#a3e635')+'<div class="ax"><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div></div>'+
+ '</div></div></main></div>';
+
+S.menu=()=>S.work().replace('</main></div>','<div class="menu" role="menu">'+
+ [['gear','Workout settings','1:30 rest · Sound',1],0,['pause','Pause workout','The clock and the rest wait for you'],['plus','Add exercise'],['note','Add session note'],['layout','Layout','Cards'],0,['plan','Add routine','Bring another routine into this session'],['note','Rename workout'],['ok','Mark all sets done','Logging after training? Ticks the rest in one go'],['stats','Don’t count for progression','Every exercise in this workout']]
+ .map(m=>m?'<div class="mi'+(m[3]?' on':'')+'"><span class="ico">'+ic(m[0])+'</span><div>'+m[1]+(m[2]?'<small>'+m[2]+'</small>':'')+'</div></div>':'<div class="ms"></div>').join('')+'</div></main></div>');
+
+S.circuit=()=>'<div class="app rail">'+side('work')+'<main class="main">'+
+ '<div class="wbar"><div><div class="sub">Circuit timer</div><div style="font-size:1.6em;font-weight:800">Assault bike HIIT</div></div><div class="pbw"><div class="cap" style="margin-bottom:.3em">Round 3 of 8</div><div class="pb g"><i style="width:31%"></i></div></div><div class="tm">7:40</div><div class="acts"><span class="b">'+ic('pause')+'Pause</span><span class="b">Stop the clock</span></div></div>'+
+ '<div class="cir"><div class="cd q stl"><div class="ct">Rounds</div>'+Array.from({length:8},(_,i)=>'<div class="r'+(i<2?' dn':i===2?' now':'')+'"><div class="s">'+(i<2?ic('ok'):'')+'</div><div><div>Round '+(i+1)+'</div><div class="m">Work 0:20 · Rest 0:40</div></div></div>').join('')+'</div>'+
+ '<div class="bigclock"><div class="ph2">Work</div><div class="tm2">0:14</div><div class="nm">Assault bike</div><div class="rd">Round 3 of 8 · then Rest 0:40</div><div class="tbtn" style="width:min(100%,26em);margin-top:1em"><span>Pause</span><span>Next now</span><span>Skip</span></div></div>'+
+ '<div class="col"><div class="cd"><div class="ph vid">'+ic('ex')+'<div>Exercise clip shows here</div></div></div><div class="cd"><div class="ct">Up next</div><div class="kv"><span>Rest</span><span>0:40</span></div><div class="kv"><span>Round 4: Assault bike</span><span>0:20</span></div></div>'+
+ '<div class="cd lg-hide">'+lr(['coach','#40c8e0','Spoken cues','','on'])+'</div></div></div>'+
+ '<div class="foot" style="margin:0">Work and rest times are illustrative.</div></main></div>';
+
+S.stats=()=>side('stats')+'<main class="main">'+
+ '<div class="hd"><div><div class="sub">Progress & history</div><h1>Stats</h1></div><div class="tabs md-hide"><span class="on">Overview</span><span>Body</span><span>Lifts</span><span>Effort</span></div><div class="acts"><span class="b">Tools</span><span class="b">History</span></div></div>'+
+ '<div class="kpis">'+[['Workouts','33'],['This month','5'],['Weight 30d','−1.3 kg',1],['Lifted in total','313,743 kg'],['Sets','598'],['Time','31 h'],['Week streak','13']].map(k=>'<div class="cd"><div class="cap">'+k[0]+'</div><div class="v"'+(k[2]?' style="color:var(--mc)"':'')+'>'+k[1]+'</div></div>').join('')+'</div>'+
+ '<div class="sg">'+
+  '<div class="cd full"><div class="ct">Activity <small>Last 12 months</small></div><div class="hm">'+HM.map(c=>'<i class="'+c+'"></i>').join('')+'</div><div class="months">'+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'].map(m=>'<span>'+m+'</span>').join('')+'</div></div>'+
+  '<div class="cd"><div class="ct">Weekly sets <small>12 weeks</small></div><div class="vb">'+VOL.map((v,i)=>'<i class="'+(i===5?'dl':'')+'" style="height:'+(v/30*100)+'%"></i>').join('')+'</div><div class="ax"><span>Sep</span><span>Deload</span><span>Dec</span></div></div>'+
+  '<div class="cd"><div class="ct">Body weight <small>Goal 77 kg</small></div><div class="big">78.7 kg</div>'+line(BW,45,'#a3e635',77)+'</div>'+
+  '<div class="cd"><div class="ct">Barbell bench press <small>Est. 1RM</small></div><div class="big">91 kg</div>'+line(BENCH,45,'#a3e635')+'</div>'+
+  '<div class="cd mus"><div class="ct">Muscles <small>Hard sets, 4 weeks</small></div>'+[['Chest',40],['Back',44],['Quads',40],['Hamstrings',24],['Shoulders',24],['Arms',48]].map(m=>'<div class="l"><span>'+m[0]+'</span><div class="pb g"><i style="width:'+m[1]*2+'%"></i></div><span>'+m[1]+'</span></div>').join('')+'</div>'+
+  '<div class="cd"><div class="ct">Effort <small>Reps in reserve</small></div>'+line(RIR,45,'#0a84ff')+'<div class="ax"><span>Block 1</span><span>Deload</span><span>Block 2</span></div></div>'+
+  '<div class="cd"><div class="ct">Strength levels</div><div class="lv"><span>Bench press</span><span>Intermediate</span><span>Squat</span><span>Intermediate</span><span>Romanian deadlift</span><span>Novice</span><span>Overhead press</span><span>Novice</span></div></div>'+
+ '</div></main>';
+
+S.hist=()=>side('hist')+'<main class="main">'+
+ '<div class="hd"><div><div class="sub">33 workouts</div><h1>History</h1></div><div class="acts"><span class="b">'+ic('plus')+'Log a past workout</span><span class="b md-hide">Report</span></div></div>'+
+ '<div class="split x3 h27"><div class="hl">'+HIST.map(g=>'<div class="g">'+g[0]+'</div>'+g[1].map(r=>ri(r[0],r[1],r[2],r[3],r[2].startsWith('Wed 9'))).join('')).join('')+'</div>'+
+ '<div class="col det"><div class="cd"><div class="htop"><div class="row"><div class="tile" style="width:3em;height:3em">'+ic('pull')+'</div><div><div style="font-size:1.5em;font-weight:800">Pull Day</div><div class="sub">Wednesday 9 December · 18:04</div></div></div><div class="acts"><span class="b">Edit</span><span class="b md-hide">Share</span><span class="b ac">Repeat</span></div></div>'+
+  '<div class="facts"><div><span class="cap">Duration</span><b>1h 1m</b></div><div><span class="cap">Sets</span><b>17</b></div><div><span class="cap">Volume</span><b>7,520 kg</b></div><div><span class="cap">Records</span><b>1 PR</b></div></div>'+
+  [['Cable Lat Pulldown',['65 × 10','65 × 10','65 × 9','65 × 8'],1],['Barbell Bent Over Row',['62.5 × 8','62.5 × 8','62.5 × 8','62.5 × 7']],['Cable Rope Seated Row',['57.5 × 10','57.5 × 10','57.5 × 9']],['Barbell Curl',['36 × 10','36 × 10','36 × 8']],['Dumbbell Hammer Curl',['16 × 12','16 × 12','16 × 11']]].map(x=>'<div class="xs"><div class="t">'+x[0]+(x[2]?'<span class="pr">PR</span>':'')+'</div><div class="ss">'+x[1].map(s=>'<span>'+s+'</span>').join('')+'</div></div>').join('')+
+ '</div></div><div class="col c3"><div class="cd"><div class="ct">December 2026 <small>5 workouts</small></div><div class="cal">'+['Mo','Tu','We','Th','Fr','Sa','Su'].map(d=>'<div class="h">'+d+'</div>').join('')+'<div></div>'+Array.from({length:31},(_,i)=>{const d=i+1;return '<div class="'+(d===9?'sel':[2,4,7,11].includes(d)?'w':'')+'">'+d+'</div>'}).join('')+'</div></div></div></div></main>';
+
+S.tools=()=>side('stats')+'<main class="main">'+
+ '<div class="hd"><div><div class="sub">Calculators, already filled in from your log.</div><h1>Tools</h1></div></div>'+
+ '<div class="g2e"><div class="cd"><div class="ct">% of your 1RM</div><div class="chips"><span class="on">Barbell Full Squat</span><span>Barbell Romanian Deadlift</span><span>Sled 45° Leg Press</span><span class="md-hide">Lever Leg Extension</span><span>Other</span></div>'+
+  '<div class="inp"><i>−</i>110.8 kg<i>+</i></div><div class="cap" style="margin-bottom:.5em">Your best estimate, from 87.5 kg × 8. The formulas say 105–111.7 kg.</div>'+
+  '<div class="pct">'+[['100%','110 kg','1 rep'],['95%','105 kg','1 rep'],['90%','95 kg','3 reps'],['85%','90 kg','5 reps'],['80%','85 kg','7 reps'],['75%','80 kg','10 reps'],['70%','75 kg','12+ reps'],['65%','70 kg','12+ reps'],['60%','65 kg','12+ reps']].map(r=>r.map(c=>'<span>'+c+'</span>').join('')).join('')+'</div></div>'+
+ '<div class="col"><div class="cd"><div class="ct">Load for reps at an RPE</div><div class="chips"><span class="on">Barbell Full Squat</span><span>Barbell Romanian Deadlift</span><span>Other</span></div>'+
+  '<div class="g2e" style="gap:.6em;grid-template-columns:repeat(3,minmax(0,1fr))"><div><div class="cap">1RM (kg)</div><div class="inp">110.8</div></div><div><div class="cap">Reps</div><div class="inp">7</div></div><div><div class="cap">RPE</div><div class="inp">8</div></div></div><div class="big">85 kg</div></div>'+
+  '<div class="cd lg-hide"><div class="ct">More calculators</div><div class="kv"><span>Plates for a weight</span><span>›</span></div><div class="kv"><span>Warm-up sets</span><span>›</span></div><div class="foot" style="margin-left:0">Names are illustrative.</div></div></div></div></main>';
+
+S.meas=()=>side('stats')+'<main class="main">'+
+ '<div class="hd"><div><div class="sub">Circumference & composition</div><h1>Body measurements</h1></div><div class="acts"><span class="b">'+ic('gear')+'Fields</span><span class="b ac">'+ic('plus')+'Log</span></div></div>'+
+ '<div class="g2"><div class="col"><div class="cd"><div class="htop"><div><div class="cap">Waist</div><div class="big">82.8 cm</div><div class="sub">−1.3 cm since previous</div></div><div class="sgm"><span>1M</span><span class="on">3M</span><span>1Y</span><span>All</span></div></div>'+line(WAIST,60,'#40c8e0')+'<div class="ax"><span>Oct</span><span>Nov</span><span>Dec</span></div></div>'+
+  grp('',[['bell','#ff9f0a','Check-in reminders','','>Off']])+'</div>'+
+ '<div class="col"><div class="cd"><div class="ct">Measurement history <small>14 measurements</small></div><div class="mrow"><span class="h">Date</span><span class="h">Neck</span><span class="h">Shoulders</span><span class="h">Chest</span><span class="h">Waist</span><span>Sun 29 Nov</span><span>39.2</span><span>121</span><span>102</span><span>82.8</span></div><div class="foot" style="margin-left:0">In cm. Ten more fields scroll sideways, and each row can be edited or deleted.</div></div>'+
+ '<div class="cd md-hide"><div class="ct">Measurement</div>'+['Waist','Neck','Shoulders','Chest'].map((x,i)=>'<div class="kv"><span'+(i?'':' style="color:var(--mc);font-weight:600"')+'>'+x+'</span><span>›</span></div>').join('')+'</div></div></div></main>';
+
+S.journal=()=>side('')+'<main class="main">'+
+ '<div class="hd"><div><div class="sub">0 notes</div><h1>Journal</h1></div></div>'+
+ '<div class="bar2"><div class="srch">'+ic('srch')+'Search your notes</div></div><div class="chips"><span>Any exercise ▾</span><span>Any day ▾</span><span>With photos</span></div>'+
+ '<div class="empty">'+ic('note')+'Nothing written down yet. A note on a set, a workout or a check-in lands here, all in one place.</div></main>';
+
+S.checkin=()=>side('home')+'<main class="main">'+
+ '<div class="hd"><div><div class="sub">Add your gym card</div><h1>Check in</h1></div></div>'+
+ '<div class="g2"><div class="empty" style="min-height:16em">'+ic('plus')+'Add a card</div><div class="panel"><h3>Your gym card, on screen</h3><p>Import a photo of your membership card or scan it with the camera. No extra app needed at the gym, just open this screen.</p><p>On a computer without a camera, Add a card offers the photo import only.</p></div></div></main>';
+
+S.lib=()=>side('ex')+'<main class="main">'+
+ '<div class="hd"><div><div class="sub">5632 animated exercises + 1 of your own</div><h1>Exercises</h1></div><div class="acts"><span class="b">'+ic('mus')+'By muscle</span><span class="b">'+ic('up')+'Ladders</span></div></div>'+
+ '<div class="lib"><div class="flt lg-hide"><div class="fh">Body part</div>'+['All','Back','Cardio','Chest','Full body','Lower arms','Lower legs','Neck','Shoulders','Upper arms','Upper legs','Waist'].map((x,i)=>'<div class="fi'+(i===2?' on':'')+'">'+x+'</div>').join('')+'<div class="fh">Equipment</div>'+['Any','Body weight','Barbell','Dumbbell','Cable','Stationary bike'].map((x,i)=>'<div class="fi'+(i?'':' on')+'">'+x+'</div>').join('')+'</div>'+
+ '<div class="col"><div class="bar2"><div class="srch">'+ic('srch')+'Search…</div><span class="b">'+ic('grid')+'</span></div><div class="chips lg-show"><span>Filters</span><span>Back</span><span class="on">Cardio</span><span>Chest</span><span>Full body</span><span>Shoulders</span></div>'+
+ '<div class="xg"><div class="xc"><div class="ph" style="display:grid">'+ic('plus')+'</div><div class="t">Create your own exercise</div><div class="m">name + body part</div></div>'+
+ [['Assault bike','Cardiovascular System · Stationary Bike',1],['1 2 Stick Drill','Cardiovascular System · Body Weight'],['123 Back Drill','Cardiovascular System · Body Weight'],['Burpee','Cardiovascular System · Body Weight'],['Jump Rope','Cardiovascular System · Rope'],['Run','Cardiovascular System · Body Weight'],['Mountain Climber','Cardiovascular System · Body Weight'],['High Knee Skips','Cardiovascular System · Body Weight'],['Jumping Jack','Cardiovascular System · Body Weight'],['Star Jump','Cardiovascular System · Body Weight'],['Walking High Knees Lunge','Cardiovascular System · Body Weight']].map(x=>'<div class="xc'+(x[2]?' on':'')+'">'+ph()+'<div class="t">'+x[0]+'</div><div class="m">'+x[1]+'</div></div>').join('')+'</div></div>'+
+ '<div class="col det"><div class="cd"><div class="ph vid">'+ic('ex')+'<div>Exercise clip shows here</div></div><div style="font-size:1.4em;font-weight:800;margin-top:.7em">Assault bike</div><div class="sub">Cardiovascular System · Stationary Bike</div><div class="acts" style="margin-top:.8em"><span class="b ac">'+ic('plus')+'Add to a routine</span><span class="b">'+ic('play')+'Start</span></div></div>'+
+ '<div class="cd"><div class="ct">In your routines</div><div class="kv"><span>Assault bike HIIT</span><span>Circuit timer</span></div></div></div></div>'+
+ '<div class="foot" style="margin:0">Exercise names after the first three are illustrative.</div></main>';
+
+S.mus=()=>side('mus')+'<main class="main">'+
+ '<div class="hd"><div><div class="sub">Choose a muscle to see exercises that train it, or build a session from it.</div><h1>Explore muscles</h1></div></div>'+
+ '<div class="musg"><div class="cd"><div class="bodyfig">'+bodySvg('lats').replace('viewBox="0 0 92 84"','viewBox="0 0 92 84" style="width:100%"')+'</div><div class="chips" style="margin-top:.8em"><span>Chest</span><span class="on">Back muscles</span><span>Shoulders</span><span>Arms</span><span>Core</span><span>Legs</span></div></div>'+
+ '<div class="col"><div class="cd"><div class="ct">Exercises per muscle</div><div class="ml">'+[['Traps','525'],['Front delts','1708'],['Side delts','260'],['Rear delts','672'],['Chest','893'],['Lats','592',1],['Upper back','956'],['Serratus','35']].map(m=>'<span'+(m[2]?' class="on"':'')+'>'+m[0]+'</span><span'+(m[2]?' class="on"':'')+'>'+m[1]+'</span>').join('')+'</div></div>'+
+ '<div class="cd"><div class="ct">Lats <small>592 exercises</small></div><div class="row"><span class="b ac">'+ic('play')+'Build a session</span><span class="b">See exercises</span></div></div></div></div></main>';
+
+S.coach=()=>side('coach')+'<main class="main">'+
+ '<div class="hd"><div><div class="cap" style="color:var(--mc);font-weight:700;letter-spacing:.06em">BEFORE WE START</div><h1>Meet the Coach</h1><div class="sub" style="max-width:46em;margin-top:.3em">It designs your plan from a few answers and adjusts it from what you actually log. It never changes anything without your say-so, and you can undo every change.</div></div></div>'+
+ '<div class="g2e"><div class="cd"><div class="ct">What it reads</div>'+[['Your plan','Routines, exercises, sets and reps, warm-ups, programmes, your weekly schedule, progression settings and what your gym can load.'],['Your logged training','Sets you logged in the review window: weights, reps, times, effort ratings, how long sessions took, and your session notes.'],['Body weight','Weigh-ins from the same window, and your goal weight if you set one.'],['What you tell the Coach','Your intake answers, including any limitations or injuries you describe.'],['A few preferences','Your unit, your language and which effort scale you log.']].map(c=>'<div class="chk">'+ic('ok')+'<div>'+c[0]+'<small>'+c[1]+'</small></div></div>').join('')+'</div>'+
+ '<div class="col"><div class="cd"><div class="ct">You decide</div>'+lr(['stats','#a3e635','Strength trends','Estimated one-rep maxes of your main lifts over the last twelve weeks.','on'])+'</div><div class="btn-big">I understand, let’s go</div><div class="btn-txt">Not now</div></div></div></main>';
+
+const MEM=[['Lena K.','Trained today','12 weeks',1],['Marco B.','Trained yesterday','4 weeks'],['Aisha R.','Trained 3 days ago','9 weeks'],['Tom W.','No workout yet','–'],['Jonas F.','Trained 9 days ago','0 weeks'],['Priya S.','Trained 2 days ago','6 weeks']];
+S.trainer=()=>side('gear')+'<main class="main">'+
+ '<div class="hd"><div><div class="sub">Members: 6</div><h1>My members</h1></div><div class="acts"><span class="b">Gym join code</span><span class="b ac">'+ic('plus')+'Connect a member</span></div></div>'+
+ '<div class="split h27"><div class="col"><div class="srch" style="margin:0">'+ic('srch')+'Search members</div><div class="chips"><span class="on">All</span><span>Needs you</span><span>Quiet</span></div><div class="hl">'+MEM.map(m=>'<div class="ri'+(m[3]?' on':'')+'"><span class="av"></span><div><div class="t">'+m[0]+'</div><div class="m">'+m[1]+' · streak '+m[2]+'</div></div></div>').join('')+'</div></div>'+
+ '<div class="col det"><div class="cd"><div class="htop"><div class="row"><span class="av" style="width:3em;height:3em"></span><div><div style="font-size:1.45em;font-weight:800">Lena K.</div><div class="sub">Shares: Workouts, Body weight</div></div></div><div class="acts"><span class="b ac">Assign a routine</span><span class="b">'+ic('dots')+'</span></div></div>'+
+ '<div class="facts"><div><span class="cap">Last workout</span><b>Today</b></div><div><span class="cap">Streak</span><b>12 weeks</b></div><div><span class="cap">This month</span><b>6</b></div><div><span class="cap">Weight 30d</span><b>−0.8 kg</b></div></div>'+
+ [['leg','Leg Day','Today · 58 min · 20 sets'],['push','Upper A','Sat 12 Dec · 49 min · 18 sets'],['pull','Lower B','Thu 10 Dec · 1h 4m · 19 sets']].map(r=>ri(r[0],r[1],r[2],0)).join('<div style="height:.45em"></div>')+'</div></div></div>'+
+ '<div class="foot" style="margin:0">Members and their workouts are made-up examples.</div></main>';
+
+S.admin=()=>side('gear')+'<main class="main">'+
+ '<div class="hd"><div><div class="sub">Everyone with a profile on this instance.</div><h1>Admin</h1></div><div class="acts"><span class="b">'+ic('plus')+'New code</span></div></div>'+
+ '<div class="tabs2"><span class="on">Users</span><span>Invite codes</span><span>Gyms</span><span>Coach</span><span>Community</span><span class="md-hide">Sign-in</span><span class="md-hide">Activity log</span></div>'+
+ '<div class="g2"><div class="cd"><div class="ut"><span class="h">Name</span><span class="h">Role</span><span class="h">Last sync</span><span class="h">Workouts</span><span class="h lgx">On disk</span>'+
+ [['Lena K.','Owner','Today','182','41 MB',1],['Marco B.','Admin','Today','96','18 MB'],['Aisha R.','Trainer','Yesterday','140','27 MB'],['Tom W.','Member','2 days ago','0','1 MB'],['Jonas F.','Member','9 days ago','58','9 MB'],['Priya S.','Member','Today','77','14 MB']].map(u=>'<span'+(u[5]?' class="sel"':'')+'><span class="av"></span>'+u[0]+'</span><span><span class="tag'+(u[1]==='Owner'?' g':u[1]==='Admin'?' o':'')+'">'+u[1]+'</span></span><span>'+u[2]+'</span><span>'+u[3]+'</span><span class="lgx">'+u[4]+'</span>').join('')+'</div></div>'+
+ '<div class="col det"><div class="cd"><div class="row"><span class="av" style="width:2.6em;height:2.6em"></span><div><div style="font-weight:800;font-size:1.2em">Lena K.</div><div class="sub">Owner · last sync today</div></div></div>'+
+ '<div class="facts" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div><span class="cap">Workouts</span><b>182</b></div><div><span class="cap">On disk</span><b>41 MB</b></div></div>'+
+ grp('',[['key','#ffd60a','Recovery code','','>'],['down','#0a84ff','Download their data','','>'],['pause','#ff9f0a','Disable account','','>'],['trash','#ff453a','Delete account','','','red']])+'</div></div></div>'+
+ '<div class="foot" style="margin:0">Users and numbers are made-up examples.</div></main>';
+
+S['set-root']=()=>side('gear')+'<main class="main"><div class="st2">'+setNav('', 'rest')+
+ '<div class="sp res"><h2>4 settings match “rest”</h2>'+grp('',[['timer','#ff9f0a','Rest timer','Workout','>1:30'],['timer','#ffd60a','Rest between warm-ups','Workout','>Like the work sets'],['timer','#40c8e0','Rest before the next exercise','Workout','>Like the work sets'],['timer','#ff9f0a','Rest-pause rest','Workout','>15s']])+grp('Pages',[['vol','#ff375f','Timer alerts','When a rest ends','>']])+'<div class="foot">Results show where each setting lives, and change in place.</div></div></div></main>';
+['workout','alerts','plan','units','equipment','modules','data','about'].forEach(k=>{S['set-'+k]=()=>setScreen(k)});
+S['set-look']=()=>setScreen('look',{dl:'on'});
+S['set-integrations']=()=>setScreen('integrations',{hrm:true});
+S['set-sub']=()=>side('gear')+'<main class="main"><div class="st3">'+setNav('integrations')+'<div class="mid">'+page('integrations')+'</div>'+page('tokens')+'</div></main>';
+
+S.sheet=()=>side('')+'<main class="main"><div class="dimmed" style="display:flex;flex-direction:column;gap:1.2em">'+startBody()+'</div>'+
+ '<div class="drawer" role="dialog" aria-label="Quick check-in"><div class="dhd"><b>Quick check-in</b><span class="xb">'+ic('x')+'</span></div><div class="sub">Slide or tap to set your weight. We ask before every workout so your curve stays honest.</div>'+
+ '<div class="wt"><i>−</i><b>78.7</b><span class="sub">kg</span><i>+</i></div><div class="chips" style="justify-content:center"><span>−1</span><span>−0.5</span><span>+0.5</span><span>+1</span></div><div class="sld"></div>'+
+ '<div class="btn-big" style="margin-top:0">Save & start workout</div><div class="btn-txt" style="color:var(--mg)">Start without weighing in</div>'+
+ '<div class="cap">Recent weigh-ins</div>'+[['Thu 10 Dec · 07:30','78.7 kg'],['Mon 7 Dec · 07:30','78.4 kg'],['Thu 3 Dec · 07:30','79.2 kg']].map(w=>'<div class="kv"><span>'+w[0]+'</span><span style="color:#fff;font-weight:700">'+w[1]+'</span></div>').join('')+'</div></main>';
+
+
+/* phone layout, Home, for the iPhone Duo frames */
+const pmHome=(wide)=>'<div class="app pmk'+(wide?' wide':'')+'"><div class="sbar"><span>9:41</span><span>◔ ▮</span></div><div class="pmh"><div class="cap">Tuesday 15 December</div><h1>Today</h1></div>'+
+ '<div class="cd"><div class="cap">Today · 3 of 3 left this week</div><div style="font-weight:800;font-size:1.35em;margin:.15em 0">Rest day</div><div class="sub">Next session: Wednesday, Pull Day</div>'+(wide?PULL.slice(0,3).map(exRow).join(''):'')+'</div>'+
+ '<div class="cd"><div class="ct">This week <small>3 of 3 left</small></div><div class="wk">'+[['Mo',14,1],['Tu',15,2],['We',16,1],['Th',17],['Fr',18,1],['Sa',19],['Su',20]].map(d=>'<div class="'+(d[2]===2?'today':'')+'"><div class="d">'+d[0]+'</div><div class="n">'+d[1]+'</div>'+(d[2]===1?'<div class="dot" style="background:#636366"></div>':'<div style="height:.35em"></div>')+'</div>').join('')+'</div></div>'+
+ '<div class="cd adv"><div class="cap">Advent calendar</div><div style="font-weight:700;margin-top:.15em">Door 15 is waiting for you</div><div class="advb">'+Array.from({length:24},(_,i)=>'<i class="'+(i<14?'d':i===14?'t':'')+'"></i>').join('')+'</div></div>'+
+ '<div class="tbar"><i class="on"></i><i></i><i class="go2"></i><i></i><i></i></div></div>';
+/* ---------- screen list: before shots and notes ---------- */
+const NO={server:'The demo runs without a server, so this screen isn’t in it.',hidden:'The demo hides this row, so there is no screenshot of it today.',skip:'Not captured: it needs a running workout of the circuit kind, and the demo was left as it was.'};
+const SCR=[
+ {g:'Main',id:'home',lbl:'Home',shot:'home',cap:'Home: one 520px column with the tab bar floating over the cards.',notes:[['Today first','Rest day, with Wednesday’s Pull Day and the body map, so the next session is one look away.'],['Cards in columns','Advent calendar, year card, streak, challenges and body weight move into side columns, in the order picked in Customize.'],['Same cards','Every card exists in Home.jsx today.']]},
+ {g:'Main',id:'start',lbl:'Start workout',shot:'start',cap:'Start workout: four rows in a narrow column.',notes:[['Routines as cards','Each routine shows its size and when it was last done, with Start right on it.'],['Next on the plan','Wednesday’s Pull Day is marked and previewed beside the cards.'],['Freestyle stays','Pick-as-you-go stays one click away under the cards.']]},
+ {g:'Main',id:'plan',lbl:'Plan',shot:'plan',cap:'Plan: week, routines and suggestions stacked in one column.',notes:[['Week and routines on the left','The schedule and routine list stay visible while you look at one routine.'],['Routine on the right','Exercises as a table with sets, last time and the next progression step.'],['Plan check from a 2400px page','Sets per muscle for the week, in a third column.']]},
+ {g:'Main',id:'routine',lbl:'Edit routine',shot:'routine',cap:'Editing a routine: every exercise and its sets in one long page.',notes:[['List and settings','The exercise order on the left, drag to reorder, and the chosen exercise’s sets and rest on the right.'],['Fewer trips','Rest, progression and warm-ups sit under the sets instead of a separate sheet.'],['Save once','Cancel and Save stay in the header.']]},
+ {g:'Main',id:'prog',lbl:'Programmes',shot:'programmes',cap:'Programmes: the empty state and three starters in a 520px column.',notes:[['Starters beside their weeks','Choosing a starter shows its weeks and the routines it adds, before starting it.'],['Same wording','Week labels reuse the app’s own: “Again, a bit heavier” and “Deload week”.'],['Your plan stays','The note that a programme adds its own routines stays visible.']]},
+ {g:'Workout',id:'work',lbl:'Workout',shot:'session',cap:'A running workout: the clip, the set rows and the timer in a phone column. The clip is covered here for its license.',notes:[['Three panes from 1400px','Exercise queue, the current sets, and the rest timer with media and history.'],['Below 1400px','The queue becomes numbered dots above the sets, as on the phone.'],['Rail sidebar','The sidebar folds to icons during a session to give the sets room.']]},
+ {g:'Workout',id:'menu',lbl:'Workout options menu',shot:'menu-workout',cap:'The workout’s options open as a tall bottom sheet over the session.',notes:[['A menu, not a sheet','The ⋯ button opens the same items as a dropdown, so the sets stay in view.'],['Same items','Workout settings, Pause, Add exercise, Session note, Layout, Add routine, Rename, Mark all done, Don’t count for progression.'],['Keyboard','Arrow keys move through the items and Escape closes it.']]},
+ {g:'Workout',id:'circuit',lbl:'Circuit timer',none:'skip',notes:[['The clock is the page','A large work or rest clock in the middle, readable from the bike.'],['Rounds and what’s next','The rounds on the left and what comes next on the right, from 1200px.'],['Same controls','Pause, Next now, Skip and Stop the clock, as in CircuitPlayer.jsx.']]},
+ {g:'Progress',id:'stats',lbl:'Stats',shot:'stats',cap:'Stats: about 830px wide, one card per row, the tab bar over the last card.',notes:[['Index as tabs','Overview, Body, Lifts and Effort in the header, and the KPI row across the top.'],['Card grid','Two columns on a tablet, three at 1920px, four at 2560px and five at 4K.'],['Heatmap full width','The year of activity spans the whole row.']]},
+ {g:'Progress',id:'hist',lbl:'History',shot:'history',cap:'History: two columns that read across, so the order zigzags. A workout opens as a bottom sheet.',notes:[['One list, in order','Newest first in one column, grouped by week.'],['Details beside the list','From 992px the workout opens in the right pane; below that it slides in over the list.'],['Calendar on very wide pages','A month calendar joins as a third column.']]},
+ {g:'Progress',id:'tools',lbl:'Tools',shot:'tools',cap:'Tools: the calculators stacked in one long column.',notes:[['Side by side','The %1RM table and the RPE calculator sit next to each other.'],['Filled from the log','Same numbers as today: best estimate 110.8 kg from 87.5 kg × 8.'],['One column on a tablet','Below 992px they stack again.']]},
+ {g:'Progress',id:'meas',lbl:'Body measurements',shot:'measurements',cap:'Body measurements: the chart and the history one under the other.',notes:[['Chart and table together','The chart stays in view while you read the history table.'],['A real table','Dates as rows and fields as columns, instead of one card per date.'],['Pick a field','The measurement picker becomes a short list beside the table.']]},
+ {g:'Progress',id:'journal',lbl:'Journal',shot:'journal',cap:'Journal: search, three filters and the empty state.',notes:[['Search across the top','The search box and filters span the page.'],['Notes in columns','Once there are notes, they flow into two or three columns.'],['Empty state as today','Same words, just wider.']]},
+ {g:'Progress',id:'checkin',lbl:'Check in',shot:'checkin',cap:'Check in: the Add a card box in the middle column.',notes:[['Card and help side by side','The card area on the left, the explanation on the right.'],['On a computer','Add a card offers the photo import when there’s no camera.'],['Full size at the gym','On a tablet the card still fills the screen when shown.']]},
+ {g:'Exercises',id:'lib',lbl:'Exercises',shot:'library',cap:'Exercises: two columns of rows across the middle. The exercise pictures are blurred here for their license.',notes:[['Filters on the left','Body part and equipment as lists from 1200px, as chips below that.'],['A grid of exercises','Cards with the picture on top, more per row on wider screens.'],['Details on the right','The chosen exercise with its clip, Add to a routine and Start.']]},
+ {g:'Exercises',id:'mus',lbl:'Muscles',shot:'muscles',cap:'Explore muscles: the body map in a wide card, with lots of empty screen below.',notes:[['Map and numbers together','The body map on the left, exercises per muscle on the right.'],['Pick a muscle','The chosen muscle lights up and gets Build a session right there.'],['Same counts','Numbers from the demo today.']]},
+ {g:'Coach and gyms',id:'coach',lbl:'Coach',shot:'coach',cap:'Meet the Coach: a long page with the button pinned at the bottom.',notes:[['Two columns','What it reads on the left, what you decide and the buttons on the right.'],['No scrolling to agree','I understand stays in view next to the choices.'],['Same text','Every line is the app’s own.']]},
+ {g:'Coach and gyms',id:'trainer',lbl:'Trainer: my members',none:'server',notes:[['Members beside their details','Builds on .tr-dash.wide, which already does this.'],['Filters','Needs you and Quiet as chips over the list.'],['Actions on the member','Assign a routine, plus more under ⋯.']]},
+ {g:'Coach and gyms',id:'admin',lbl:'Admin',none:'server',notes:[['Tabs across the top','Users, Invite codes, Gyms, Coach, Community, Sign-in and Activity log.'],['Users as a table','Role, last sync, workouts and storage in columns.'],['Actions on the right','Recovery code, Download their data, Disable and Delete for the chosen user.']]},
+ {g:'Settings',id:'set-root',lbl:'Settings and search',shot:'settings',cap:'Settings: the list in a 520px column, each page opening on its own.',notes:[['Two panes','The list stays on the left and the page opens on the right.'],['Search finds rows','A search shows matching settings with the page they’re on, and they work in place.'],['Account at the top','The account row stays first, as today.']]},
+ {g:'Settings',id:'set-workout',lbl:'Settings: Workout',shot:'set-workout',cap:'Workout settings today.',notes:[['Readable width','The page stays at most 46em wide, so rows don’t stretch across a 4K screen.'],['Fine-tuning','The sub-page opens in the same pane, or a third pane on a wide screen.'],['Same rows','Nothing moves between pages.']]},
+ {g:'Settings',id:'set-alerts',lbl:'Settings: Timer alerts',shot:'set-alerts',cap:'Timer alerts today.',notes:[['Same rows','Sound, vibrate, flash and spoken cues.'],['Voice','The voice sub-page opens beside it on a wide screen.'],['List stays','The settings list stays on the left.']]},
+ {g:'Settings',id:'set-plan',lbl:'Settings: Plan & schedule',shot:'set-plan',cap:'Plan & schedule today.',notes:[['Same rows','How you train and when the week starts.'],['Sub-pages','Weekly sets per muscle opens in place.'],['List stays','The settings list stays on the left.']]},
+ {g:'Settings',id:'set-units',lbl:'Settings: Units & language',shot:'set-units',cap:'Units & language today.',notes:[['Same rows','Language, units, decimals, steps and formulas.'],['Segments fit','The kg/lb and km/h/mph segments sit on the row, as today.'],['List stays','The settings list stays on the left.']]},
+ {g:'Settings',id:'set-equipment',lbl:'Settings: Equipment',shot:'set-equipment',cap:'Equipment today.',notes:[['Same rows','Plates, dumbbells, bars, bands, bench and profiles.'],['Editors beside','Counting plates opens in a third pane on a wide screen.'],['List stays','The settings list stays on the left.']]},
+ {g:'Settings',id:'set-look',lbl:'Settings: Look & Home (new row)',shot:'set-look',cap:'Look & Home today, without the new row.',notes:[['The new row','Desktop layout, marked Beta, right under Text size and kept per device.'],['Says what it’s for','“Only for desktop, folding phones and tablets.”'],['Says when it’s in use','Once on, the line under it says whether this screen is wide enough.']]},
+ {g:'Settings',id:'set-modules',lbl:'Settings: Modules',shot:'set-modules',cap:'Modules today.',notes:[['Same switches','Training, body and health, and extras.'],['Readable width','The descriptions stay on one or two lines.'],['List stays','The settings list stays on the left.']]},
+ {g:'Settings',id:'set-integrations',lbl:'Settings: Integrations (heart rate card)',shot:'set-integrations',cap:'Integrations today, without the heart rate row.',notes:[['Heart rate monitor','The separate proposal’s Bluetooth heart rate row fits under Health & devices, marked New.'],['Same groups','Training apps, backups and calendar, automation, and AI & API.'],['Pairing beside','Pairing would open in the right pane rather than a sheet.']]},
+ {g:'Settings',id:'set-sub',lbl:'Settings: a sub-page (API tokens)',none:'server',notes:[['Three panes from 1400px','List, Integrations and API tokens side by side.'],['Below 1400px','The sub-page replaces its parent, with a back link.'],['Also for','Fine-tuning, Voice, Seasonal themes, Watches and Zepp, which the demo doesn’t show either.']]},
+ {g:'Settings',id:'set-data',lbl:'Settings: Data & backup',shot:'set-data',cap:'Data & backup today.',notes:[['Same rows','Exports, imports and the two delete rows.'],['Dialogs stay dialogs','Reset everything keeps its centred confirmation.'],['List stays','The settings list stays on the left.']]},
+ {g:'Settings',id:'set-about',lbl:'Settings: About & updates',shot:'set-about',cap:'About & updates today.',notes:[['Same rows','Version, what’s new, report a problem, tutorials and support.'],['Readable width','Nothing stretches.'],['List stays','The settings list stays on the left.']]},
+ {g:'Sheets',id:'sheet',lbl:'A sheet as a drawer (Quick check-in)',shot:'sheet-checkin',cap:'Quick check-in today: a 520px bottom sheet over the Start page.',notes:[['Drawer on the right','From 992px a sheet opens from the right edge, full height.'],['Page stays visible','The page behind dims but keeps its place.'],['Same content','Weight, quick steps, Save & start, and recent weigh-ins.']]}
+];
+SCR.find(s=>s.id==='hist').shot2='history-sheet';
+const mock=(s)=>{const h=s.f?s.f():S[s.id]();return h.startsWith('<div class="app')?h:'<div class="app">'+h+'</div>'};
+
+/* ---------- viewer ---------- */
+let cur='home',size='1080',full=false,mode='new';
+const stage=$('#stage'),frame=$('#frame');
+function fit(st,fr,w,h){const isFull=st.classList.contains('full');const k=isFull?1:st.clientWidth/w;fr.style.transform='scale('+k+')';st.style.height=isFull?'':(h*k)+'px';}
+function oldHtml(s){
+ if(s.none)return '<div class="nobefore"><b>No screenshot of '+s.lbl+'</b>'+NO[s.none]+' The mockup is drawn from the code.</div>';
+ let h='<figure class="before" style="margin:0"><img src="shots/'+s.shot+'.jpg" alt="'+s.lbl+' today in the demo at 1920px" width="1527" height="789"></figure><p class="befcap">'+s.cap+' Desktop layout off: this is what everyone keeps unless they switch it on.</p>';
+ if(s.shot2)h+='<figure class="before" style="margin:10px 0 0"><img src="shots/'+s.shot2+'.jpg" alt="A workout from History opened as a bottom sheet" width="1527" height="789" loading="lazy"></figure><p class="befcap">Opening a workout today: a bottom sheet over the list.</p>';
+ return h;
+}
+function render(){
+ const s=SCR.find(x=>x.id===cur),z=SIZES.find(x=>x.id===size);
+ $('#newView').hidden=mode!=='new';$('#oldView').hidden=mode!=='old';
+ if(mode==='new'){
+  frame.style.width=z.w+'px';frame.style.height=z.h+'px';frame.innerHTML=mock(s);
+  $('#chromeLbl').textContent=z.lbl+' · '+z.w+' × '+z.h;
+  $('#sizeInfo').innerHTML=pill(z.w)+'<b>'+z.scr+'</b>, a page of about '+z.w+' × '+z.h+' CSS pixels'+(z.dev?' ('+z.dev+')':'')+'. Layout: '+tierLine(z.w)+'.';
+  fit(stage,frame,z.w,z.h);
+ } else $('#oldView').innerHTML=oldHtml(s);
+ $('#scrNotes').innerHTML=s.notes.map(n=>'<div><b>'+n[0]+'</b>'+n[1]+'</div>').join('');
+ $('#scrSel').value=cur;
+ document.querySelectorAll('#sizeSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===size));
+ document.querySelectorAll('#modeSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===mode));
+ renderMulti();
+}
+function renderMulti(){
+ const s=SCR.find(x=>x.id===cur);const html=mock(s);
+ $('#multi').innerHTML=SIZES.map(z=>'<figure><div class="win"><div class="chrome"><i></i><i></i><i></i><span>'+z.w+' × '+z.h+'</span></div><div class="stage mst" data-w="'+z.w+'" data-h="'+z.h+'"><div class="frame" style="width:'+z.w+'px;height:'+z.h+'px">'+html+'</div></div></div><figcaption>'+pill(z.w)+'<b>'+z.lbl+'</b> · '+tierLine(z.w)+'</figcaption></figure>').join('');
+ fitAll();
+}
+function fitAll(){document.querySelectorAll('.mst,.dst').forEach(st=>fit(st,st.firstChild,+st.dataset.w,+st.dataset.h));}
+const groups=[...new Set(SCR.map(s=>s.g))];
+$('#scrSel').innerHTML=groups.map(g=>'<optgroup label="'+g+'">'+SCR.filter(s=>s.g===g).map(s=>'<option value="'+s.id+'">'+s.lbl+(s.none?' (no screenshot)':'')+'</option>').join('')+'</optgroup>').join('');
+$('#sizeSeg').innerHTML=SIZES.map(s=>'<button type="button" data-id="'+s.id+'">'+s.lbl+'</button>').join('');
+$('#scrSel').addEventListener('change',e=>{cur=e.target.value;render()});
+const stepScr=d=>{const i=SCR.findIndex(s=>s.id===cur);cur=SCR[(i+d+SCR.length)%SCR.length].id;render()};
+$('#sPrev').addEventListener('click',()=>stepScr(-1));$('#sNext').addEventListener('click',()=>stepScr(1));
+$('#sizeSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){size=b.dataset.id;mode='new';render()}});
+$('#modeSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){mode=b.dataset.id;render()}});
+$('#zoomBtn').addEventListener('click',()=>{full=!full;stage.classList.toggle('full',full);$('#zoomBtn').textContent=full?'Fit to width':'View at 100%';const z=SIZES.find(x=>x.id===size);fit(stage,frame,z.w,z.h)});
+
+/* ---------- the setting: row and devices ---------- */
+$('#rowDemo').innerHTML='<div class="app rowd"><div class="lst">'+lr(['spark','#40c8e0','Motion','Less: no sliding, bouncing or snow. Things just appear.','seg:Default|Less:0'])+lr(['note','#0a84ff','Text size','','>Default'])+dlRow('off',true)+lr(['mus','#40c8e0','Body diagram','','seg:Male|Female:0'])+'</div><div class="foot">Off keeps today’s layout. On a phone screen it does nothing even when on, and a folding phone switches when you open it.</div></div>';
+const phoneLook=(state,os)=>'<div class="app pmk"><div class="sbar"><span>9:41</span><span>'+(os==='android'?'▾ ▮':'◔ ▮')+'</span></div><div class="ph1"><span>‹ Settings</span><b>Look &amp; Home</b><i></i></div>'+
+ '<div class="lst">'+lr(['moon','#5e5ce6','Theme','','seg:Dark|Light:0'])+lr(['flame','#ff9f0a','Streak flame','','>'])+lr(['spark','#40c8e0','Motion','','seg:Like the phone|Less:0'])+lr(['note','#0a84ff','Text size','','>Default'])+dlRow(state,true)+lr(['mus','#40c8e0','Body diagram','','seg:Male|Female:0'])+lr(['spark','#ff9f0a','Seasonal themes','','>Christmas'])+'</div>'+
+ '<div class="tbar"><i class="on"></i><i></i><i class="go2"></i><i></i><i></i></div></div>';
+const dframe=(cls,w,h,html,flex)=>'<div'+(flex?' style="flex:'+flex+'"':'')+'><div class="bez '+cls+'"><div class="stage dst" data-w="'+w+'" data-h="'+h+'"><div class="frame" style="width:'+w+'px;height:'+h+'px">'+html+'</div></div></div></div>';
+$('#devs').innerHTML=
+ '<figure class="dev">'+dframe('lap',1920,1065,mock({id:'set-look'}))+'<figcaption><b>Web, in a browser on a computer</b>1920 × 1200 screen: switched on and in use, full sidebar.</figcaption></figure>'+
+ '<figure class="dev">'+dframe('tab',1180,820,mock({id:'set-look'}))+'<figcaption><b>iPadOS app</b>iPad Air 11-inch held sideways, 1180 × 820: on and in use, with the icon rail.</figcaption></figure>'+
+ '<figure class="dev"><div class="devrow">'+dframe('',344,882,phoneLook('narrow','android'),344)+dframe('tab',882,1104,mock({id:'set-look'}),882)+'</div><figcaption><b>Android app on a folding phone</b>Folded, about 344 wide and 21:9: the setting is on, but it’s a phone screen, so nothing changes. Opened, about 882 × 1104: the desktop layout, switched live while the app keeps running. Folding it again goes back.</figcaption></figure>'+
+ '<figure class="dev"><div style="max-width:250px">'+dframe('',393,852,phoneLook('off','ios'))+'</div><figcaption><b>iOS app on an iPhone</b>iPhone 15, 393 × 852: off, as it ships. Switching it on would change nothing on this screen, and the row says so.</figcaption></figure>';
+
+
+/* ---------- iPhone Duo ---------- */
+$('#duoTable').innerHTML='<thead><tr><th>iPhone Duo</th><th>From Apple</th><th>In points (3×, estimated)</th><th>With the setting on</th></tr></thead><tbody>'+
+ [['Closed: outer display','5.4-inch, 1398 × 2034 pixels','466 × 678','Phone layout: short side under 600, so it does nothing'],
+  ['Open, held sideways: inner display','7.6-inch, 2670 × 1878 pixels','890 × 626','Desktop layout, md tier: icon rail, details slide in'],
+  ['Open, held upright: inner display','1878 × 2670 pixels','626 × 890','Phone layout, wider: the window is under 768'],
+  ['Open, two apps in Split View','half the inner display','about 445 wide each','Phone layout in each half'],
+  ['Open, partly folded like a book','inner display, fold in the middle','890 × 626','Desktop layout, split at the fold (needs the plugin)'],
+  ['Body, closed and open','84.1 × 117.8 mm, and 164.6 × 117.8 mm open','',''] ]
+ .map(r=>'<tr><td><b>'+r[0]+'</b></td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td></tr>').join('')+'</tbody>';
+$('#duoDevs').innerHTML=
+ '<figure>'+dframe('',466,678,pmHome(false))+'<figcaption><b>Closed, outer display</b>About 466 × 678. Wider and shorter than other iPhones, but still a phone screen: the setting is on and nothing changes.</figcaption></figure>'+
+ '<figure>'+dframe('tab',890,626,mock({id:'home'}))+'<figcaption><b>Open, held sideways</b>About 890 × 626, the md tier: icon rail on the side, Home in one column.</figcaption></figure>'+
+ '<figure>'+dframe('tab',890,626,'<div class="app fold">'+S.hist()+'</div>')+'<figcaption><b>Open, partly folded</b>History splits at the fold: the list on one half, the workout on the other.</figcaption></figure>'+
+ '<figure><div style="max-width:300px">'+dframe('tab',626,890,pmHome(true))+'</div><figcaption><b>Open, held upright</b>About 626 × 890. Not a phone screen, but under 768 wide, so the phone layout uses the whole width.</figcaption></figure>';
+/* ---------- tables ---------- */
+$('#tierTable').innerHTML='<thead><tr><th>Bootstrap tier</th><th>Window width</th><th>Typical screens</th><th>With the setting on</th></tr></thead><tbody>'+
+ [['xs and sm','under 768px','Phones, a folding phone folded, iPad mini upright (744), narrow windows, iPad Split View','Today’s phone layout, unchanged'],
+  ['md','768 to 991px','Folding phone open (about 882), iPad Air 11-inch upright (820)','Icon rail instead of the tab bar, one column, details and sheets slide in from the right'],
+  ['lg','992 to 1199px','iPad Pro 13-inch upright (1032), iPad Air 11-inch sideways (1180), iPad mini sideways (1133)','Icon rail, lists and details side by side, sheets as a right-hand drawer'],
+  ['xl','1200 to 1399px','iPad Pro 13-inch sideways (1376), 1280 and 1366px laptops','Full sidebar with labels, lists and details side by side'],
+  ['xxl','1400px and up','1440p laptops, 1080p, 1440p and 4K monitors','Full sidebar, three-pane workout, card grids; a third column from a 2400px page, and 125% from 3000px']]
+ .map(r=>'<tr><td class="k">'+r[0]+'</td><td><b>'+r[1]+'</b></td><td>'+r[2]+'</td><td>'+r[3]+'</td></tr>').join('')+'</tbody>';
+$('#pageTable').innerHTML='<thead><tr><th>Screen</th><th>md · 768</th><th>lg · 992</th><th>xl · 1200</th><th>xxl · 1400</th></tr></thead><tbody>'+
+ [['Home','Hero and cards in one column','Two columns','Two columns, sidebar','Two columns, three from a 2400px page'],
+  ['Start workout','Routine cards','Cards and next routine','Same, sidebar','Same'],
+  ['Plan, routines','List; routine slides in','List and routine','Same, sidebar','Third column: sets per muscle'],
+  ['Programmes','List; starter slides in','List and starter','Same, sidebar','Same'],
+  ['Workout','Sets and timer, dots for the queue','Sets and timer','Same','Queue, sets, timer and media'],
+  ['Circuit timer','Big clock, next up','Big clock, next up','Rounds, clock, next up','Same, larger'],
+  ['Stats','Two-column cards','Two to three columns','Three columns','Three to five columns'],
+  ['History','List; workout slides in','List and workout','Same, sidebar','Third column: calendar'],
+  ['Tools, Body, Journal, Check in','One column','Two columns','Two columns','Two columns, more width'],
+  ['Exercises','Chips, grid; exercise slides in','Chips, grid and exercise','Same','Filter list, grid and exercise'],
+  ['Muscles','Map, then the list','Map and list','Same','Same, larger map'],
+  ['Coach','One column','Two columns','Same','Same'],
+  ['Trainer, Admin','List; member slides in','List and member','Same, sidebar','Same, more columns'],
+  ['Settings','List and page','List and page','Same','List, page and sub-page'],
+  ['Sheets and menus','Right drawer, menus as sheets','Right drawer, dropdown menus','Same','Same']]
+ .map(r=>'<tr><td><b>'+r[0]+'</b></td>'+r.slice(1).map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody>';
+$('#detTable').innerHTML='<thead><tr><th>Screen</th><th>Screen size and shape</th><th>Window</th><th>With the setting on</th></tr></thead><tbody>'+
+ [['iPhone 15, upright','393 × 852, 19.5:9','393 × 852','Phone layout: short side under 600'],
+  ['iPhone 15 Pro Max, sideways','932 × 430, 19.5:9','932 × 430','Phone layout: short side under 600'],
+  ['Folding phone, folded','about 344 × 882, 21:9 or narrower','same','Phone layout: short side under 600'],
+  ['Folding phone, opened','about 882 × 1104, near square','same','Desktop layout, md tier, switched live'],
+  ['iPhone Duo, closed','about 466 × 678, wide and short','same','Phone layout: short side under 600'],
+  ['iPhone Duo, open and sideways','about 890 × 626','same','Desktop layout, md tier, switched live'],
+  ['Android tablet, 16:10','800 × 1280, 1.6','same','Desktop layout, md tier upright, xl sideways'],
+  ['iPad Air 11-inch in Split View','820 × 1180','about 500 wide','Phone layout until the window is 768 wide'],
+  ['1080p monitor, small window','1920 × 1080, mouse','700 × 800','Phone layout until the window is 768 wide'],
+  ['Ultrawide monitor, 21:9','3440 × 1440, mouse','3440 × 1305','Desktop layout: shape test skipped with a mouse']]
+ .map(r=>'<tr><td><b>'+r[0]+'</b></td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td></tr>').join('')+'</tbody>';
+$('#devTable').innerHTML='<thead><tr><th>Device</th><th>Width × height</th><th>Tier</th><th>With the setting on</th></tr></thead><tbody>'+
+ [['iPhone 15, upright','393 × 852',393,1],['iPhone 15 Pro Max, sideways','932 × 430',932,1],['iPhone Duo, closed','about 466 × 678',466,1],['iPhone Duo, open and upright','about 626 × 890',626],['iPhone Duo, open and sideways','about 890 × 626',890],['Folding phone, folded','about 344 to 412 wide',344,1],['iPad mini, upright','744 × 1133',744],['iPad Air 11-inch, upright','820 × 1180',820],['Folding phone, open','about 882 × 1104',882],['iPad Pro 13-inch, upright','1032 × 1376',1032],['iPad mini, sideways','1133 × 744',1133],['iPad Air 11-inch, sideways','1180 × 820',1180],['Laptop, 1366 × 768 screen','about 1366 × 650 in a browser',1366],['iPad Pro 13-inch, sideways','1376 × 1032',1376],['1080p monitor','1920 × 945 in a browser',1920],['4K monitor at 150%','2560 × 1305 in a browser',2560],['4K monitor at 100%','3840 × 2025 in a browser',3840]]
+ .map(r=>{const ph=!!r[3];const t=ph?'phone':tierOf(r[2]);const txt=ph?'Phone layout: a phone screen, so the setting does nothing':(t==='sm'?'Phone layout, as today':tierLine(r[2]));return '<tr><td><b>'+r[0]+'</b></td><td>'+r[1]+'</td><td class="k">'+t+'</td><td>'+txt.charAt(0).toUpperCase()+txt.slice(1)+'</td></tr>'}).join('')+'</tbody>';
+
+/* ---------- every screen today ---------- */
+$('#allg').innerHTML=SCR.map(s=>s.none?'':'<figure><img src="shots/'+s.shot+'.jpg" alt="'+s.lbl+' today in the demo" width="1527" height="789" loading="lazy"><figcaption><b>'+s.lbl+'</b>'+s.cap+'</figcaption><button class="btnx" type="button" data-go="'+s.id+'">See the mockup</button></figure>').join('')+
+ '<figure><img src="shots/history-sheet.jpg" alt="A workout opened from History as a bottom sheet" width="1527" height="789" loading="lazy"><figcaption><b>History: a workout opened</b>Today it opens as a bottom sheet over the list.</figcaption><button class="btnx" type="button" data-go="hist">See the mockup</button></figure>';
+$('#allg').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;cur=b.dataset.go;mode='new';render();$('#mockups').scrollIntoView({behavior:'smooth'})});
+
+/* ---------- fill bars ---------- */
+$('#fill').innerHTML=[[1920,'1080p and 1200p'],[2560,'4K at 150%'],[3840,'4K at 100%']].map(([w,l])=>{
+ const a=Math.round(640/w*100),b=Math.round(830/w*100);
+ return '<div class="fr"><span>'+l+'<br><span class="small">'+w+'px wide</span></span><div style="display:grid;gap:4px"><div class="bar"><span class="a" style="width:'+a+'%">'+a+'%</span></div><div class="bar"><span class="a" style="width:'+b+'%;background:#8a8a8e;color:#000">'+b+'%</span></div><div class="bar"><span class="b" style="width:100%">100%, sidebar and content</span></div></div></div>'}).join('');
+
+/* ---------- page list ---------- */
+$('#pageList').innerHTML=[
+ ['Home','Rest day or today’s workout as a wide hero with its exercises and body map. The other Home cards fill side columns in their Customize order.'],
+ ['Start','Routine cards with Start on each, the plan’s next routine previewed beside them.'],
+ ['Plan','Week and routines on the left, the chosen routine as a table on the right, sets per muscle in a third column.'],
+ ['Workout','Queue, sets and timer with media from 1400px. The options sheet becomes a menu under ⋯.'],
+ ['Circuit timer','A big clock in the middle, rounds on the left and what’s next on the right.'],
+ ['Stats','Section tabs in the header, a KPI row, then two to five card columns.'],
+ ['History','One list in date order, the chosen workout beside it, a calendar on very wide pages.'],
+ ['Body and tools','Tools, measurements, journal and check-in in two columns.'],
+ ['Exercises','Filters, a grid of exercises and the chosen exercise’s details.'],
+ ['Coach, trainer, admin','Two columns or a list with details, the same patterns as above.'],
+ ['Settings','List on the left, page on the right at a readable width, sub-pages in a third pane from 1400px.']
+].map(p=>'<div class="pg"><b>'+p[0]+'</b><span>'+p[1]+'</span></div>').join('');
+
+/* ---------- copy ---------- */
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.nextElementSibling.textContent);b.textContent='Copied'}catch(e){b.textContent='Copy failed'}setTimeout(()=>b.textContent='Copy',1600)}));
+
+const ro=new ResizeObserver(()=>{if(mode==='new'){const z=SIZES.find(x=>x.id===size);fit(stage,frame,z.w,z.h)}fitAll()});ro.observe(document.body);
+render();fitAll();
+// Picture mode for the pull request: ?cap=<screen id> shows one 1920 x 1080 mockup, fitted to the window.
+const capId=new URLSearchParams(location.search).get('cap');
+if(capId){const sc=SCR.find(x=>x.id===capId);if(sc){const k=innerWidth/1920;
+ document.body.insertAdjacentHTML('beforeend','<div class="stage" id="capst" style="position:fixed;top:0;left:0;width:'+innerWidth+'px;height:'+Math.round(1080*k)+'px;z-index:99999"><div class="frame" style="width:1920px;height:1080px;transform:scale('+k+')">'+mock(sc)+'</div></div>');
+ document.documentElement.style.overflow='hidden';document.title='cap '+capId+' ready';}}
+}
+</script>
+</body>
+</html>

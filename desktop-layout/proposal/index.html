@@ -1423,7 +1423,7 @@ render();fitAll();
 // Picture mode for the pull request: ?cap=<screen id> shows one 1920 x 1080 mockup, fitted to the window.
 const capId=new URLSearchParams(location.search).get('cap');
 if(capId){const sc=SCR.find(x=>x.id===capId);if(sc){const k=innerWidth/1920;
- document.body.insertAdjacentHTML('beforeend','<div class="stage" id="capst" style="position:fixed;top:0;left:0;width:'+innerWidth+'px;height:'+Math.round(1080*k)+'px;z-index:99999"><div class="frame" style="width:1920px;height:1080px;transform:scale('+k+')">'+mock(sc)+'</div></div>');
+ document.body.innerHTML='';document.body.insertAdjacentHTML('beforeend','<div class="stage" id="capst" style="position:fixed;top:0;left:0;width:'+innerWidth+'px;height:'+Math.round(1080*k)+'px;z-index:99999"><div class="frame" style="width:1920px;height:1080px;transform:scale('+k+')">'+mock(sc)+'</div></div>');
  document.documentElement.style.overflow='hidden';document.title='cap '+capId+' ready';}}
 }
 </script>
